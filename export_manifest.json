@@ -1,0 +1,30 @@
+{
+  "baseline_item_count": 3420,
+  "baseline_target_count": 12,
+  "dataset_version": "1.0.0-public",
+  "files": {
+    "LICENSE": "faa43ae0fdd8d91d97bdbc837b284bd12e24bc90005a157ea428b2775e535734",
+    "README.md": "7a36933bc6f17b97d583ae8fe3d21e2f79e15d501f4e5641579b813df10f1832",
+    "RUBRIC_v1.3.0.md": "cd6a3659ac83a6b60748e14f3a9fcfaf52257c91a8154c1bcf33295f7b3cb9e5",
+    "baseline/public-100-scores-v1.1.json": "2e5784a6ede6806cfbd2624f335c446958f74dae29b4b149352f7c244a1cc2e8",
+    "data/slots-v1.0-public-100.json": "08162ae4995ef5fdd47dc3d8f27f3d3d15f06c486dd1c29488d3f501926c63de",
+    "examples/judges.example.json": "a66df839278013741ad75bfeb7743916c213bb0969b6c914524a8be913d24c46",
+    "examples/judges.openrouter.example.json": "063754d8cb10994f46accf1dbd3a4fd423a86d00d48f94c1636c2a37776633b3",
+    "pyproject.toml": "a983fe17aa4447acdb557379045a4d268121814bddb9c96c29aa60f7d52dee84",
+    "src/context_tw/__init__.py": "5d27b3a334ff72b1283359712538c1dfe4fc6f2e0a178d8e9aaad9147bf6fbbd",
+    "src/context_tw/__main__.py": "968613239aee7d5a2623a9ebf273f02105caa822a6d628ca65d1fdce2822ad5e",
+    "src/context_tw/_helpers.py": "38629dd8a7d146a48dcac6017cef70e7063497d12bc62634b5460d51667c9afe",
+    "src/context_tw/judges.py": "0fe4f01ea4cd61eb0907c5990d5dce0b6b526260246e63961506d7a3ebdc5e46",
+    "src/context_tw/panel.py": "1cfb906fa3d6f0db0b3425fb15971837186889bdc05150572df6090fc1d2da8d",
+    "src/context_tw/prompts.py": "40216579351a187f5be14f1415dccbfcaefb3736b6664499ce099f0698135703",
+    "src/context_tw/schema.py": "fbb6517b7849faa48b230738ea51e15643261a7a17953afcb5a5da69001e6b3e",
+    "src/context_tw/self_eval.py": "7f936b3cd0788b33f4a2011fe65d2a8a04aae5e4a5c6bbf58f89fd43eec11f97",
+    "src/context_tw/sentences.py": "855af2167506c347c42d04e6a0ab534f27881a0640c33a423e7c2f5567ed992f"
+  },
+  "judge_prompt": "sys2_v3_option_a",
+  "protocol_id": "context-tw/1.1",
+  "public_slot_count": 100,
+  "rubric_version": "1.3.0",
+  "schema_version": "1.0",
+  "split": "public"
+}

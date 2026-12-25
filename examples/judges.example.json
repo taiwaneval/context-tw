@@ -1,0 +1,35 @@
+{
+  "mode": "official_1_1",
+  "judges": [
+    {
+      "judge_id": "gemini-decision-2",
+      "model": "gemini-decision-2",
+      "protocol": "systemone_decisions",
+      "base_url": "https://your-decisions-endpoint.example/v1/systemone",
+      "api_key_env": "DECISIONS_API_KEY",
+      "role": "primary",
+      "extra_body": {},
+      "extra_headers": {}
+    },
+    {
+      "judge_id": "claude-haiku-5-5",
+      "model": "claude-haiku-5-5",
+      "protocol": "chat_completions",
+      "base_url": "https://your-chat-endpoint.example/v1",
+      "api_key_env": "CHAT_JUDGE_API_KEY",
+      "role": "primary",
+      "extra_body": {},
+      "extra_headers": {}
+    },
+    {
+      "judge_id": "mistralai/mistral-5-flash",
+      "model": "mistralai/mistral-5-flash",
+      "protocol": "chat_completions",
+      "base_url": "https://your-mistral-endpoint.example/v1",
+      "api_key_env": "MISTRAL_JUDGE_API_KEY",
+      "role": "primary",
+      "extra_body": {},
+      "extra_headers": {}
+    }
+  ]
+}

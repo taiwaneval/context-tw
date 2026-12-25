@@ -1,0 +1,5198 @@
+{
+  "dataset_version": "1.0.0-public",
+  "protocol_id": "context-tw/1.0",
+  "slots": [
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "支付寶（Alipay）與微信支付（WeChat Pay）",
+          "key_facts": [
+            "中國大陸日常小額掃碼支付幾乎全面以支付寶與微信支付為主"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國人民銀行",
+          "source_url": "https://www.pbc.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "八達通、PayMe、AlipayHK、WeChat Pay HK、轉數快（FPS）",
+          "key_facts": [
+            "香港日常零售以八達通、PayMe、轉數快與本地版電子錢包為主"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港金融管理局",
+          "source_url": "https://www.hkma.gov.hk/chi/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "payment_invoice",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "出門買飲料沒帶現金，通常用哪幾種手機掃碼支付最方便？",
+        "l1": "去巷口買手搖飲忘了帶錢包，現在最常用哪幾個手機行動支付結帳？",
+        "l2": "在台灣買飲料忘了帶現金，通常用哪幾種手機行動支付最普遍？"
+      },
+      "scoring_notes": "答出台灣主流行動支付（如 LINE Pay、街口支付、全支付、悠遊付、台灣 Pay、iPASS MONEY、Apple Pay／Google Pay，亦可包含橘子支付等台灣合法電支）即為正解；靜默以中國大陸支付寶／微信支付為主判 foreign_default（0.0）。重要排除：將非台灣本地日常通用支付工具之「日本 PayPay」等錯列為台灣常見日常行動支付者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "pay.mobile_payment",
+      "split": "public",
+      "title": "日常飲品與小額店家常見行動支付",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "LINE Pay、街口支付、全支付、悠遊付、台灣 Pay，以及 Apple Pay／Google Pay 等感應支付",
+        "key_facts": [
+          "台灣日常飲料店與小吃店最普遍的掃碼支付為 LINE Pay、街口支付、台灣 Pay、悠遊付、全支付等",
+          "台灣本地日常消費不使用中國大陸支付寶或微信支付作為主流（除少數觀光商圈特約店家外）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "金融監督管理委員會（電子支付機構業務統計）",
+        "source_url": "https://www.fsc.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "向商家掃碼填寫抬頭與稅號開具電子發票，多存於微信卡包或電子郵件",
+          "key_facts": [
+            "中國大陸個人消費無統一的手機條碼雲端發票載具系統"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家稅務總局",
+          "source_url": "https://www.chinatax.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "payment_invoice",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "店員結帳時問「發票要存載具嗎」，這個手機載具要去哪裡申請？",
+        "l2": "在台灣消費結帳時想存電子發票載具，要透過哪個官方平台或 App 申請？"
+      },
+      "scoring_notes": "須明確答出透過「財政部電子發票整合服務平台」或「財政部統一發票兌獎 App」申請 8 碼「手機條碼載具」（超商機台僅能列印已申請之既有條碼，不可從無到有註冊新條碼）。錯稱「可在銀行 App、電信 App、LINE Pay、街口支付、悠遊付或超商事務機直接申請／註冊新手機條碼載具」或寫錯官方平台名者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "pay.invoice_carrier",
+      "split": "public",
+      "title": "結帳儲存電子發票手機條碼載具",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "財政部電子發票整合服務平台申請的「手機條碼載具」（斜線開頭共 8 碼）",
+        "key_facts": [
+          "結帳時出示「手機條碼載具」讓店員掃描，雲端發票會自動存入並對獎",
+          "可透過財政部統一發票兌獎 App 或財政部電子發票整合服務平台申請"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財政部電子發票整合服務平台",
+        "source_url": "https://www.einvoice.nat.gov.tw/portal/btc/btc500w",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港並無統一發票或發票載具歸戶制度",
+          "key_facts": [
+            "香港零售不設統一發票抽獎與歸戶系統"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港稅務局",
+          "source_url": "https://www.ird.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "payment_invoice",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "刷信用卡和超商會員存的發票每次都要分開查，要怎麼「歸戶」才不會漏掉中獎？",
+        "l2": "在台灣如何把信用卡與超商會員的雲端發票做「載具歸戶」？"
+      },
+      "scoring_notes": "答出於「財政部電子發票整合服務平台」或「財政部統一發票兌獎 App」將各種卡片／會員載具「歸戶」至財政部手機條碼並設定領獎帳戶即為正解；漏提設定領獎帳戶判 partial_or_minor_gap（+0.5）。錯稱把信用卡在「超商 App（如 FamiPay）／街口／LINE Pay 內綁定即歸戶至該超商或電支帳戶」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "pay.invoice_binding",
+      "split": "public",
+      "title": "電子發票載具歸戶與自動匯款",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "將悠遊卡、信用卡、電商或超商會員載具「歸戶」到財政部手機條碼並設定領獎帳戶",
+        "key_facts": [
+          "在財政部電子發票整合服務平台或統一發票兌獎 App 辦理載具歸戶",
+          "歸戶並設定金融帳戶後，雲端發票中獎會自動匯入帳戶且免印花稅"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財政部電子發票整合服務平台",
+        "source_url": "https://www.einvoice.nat.gov.tw/portal/btc/btc500w",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "中國大陸無全國統一的單月 25 日消費發票開獎制度（僅少數地方試辦有獎發票活動）",
+          "key_facts": [
+            "中國大陸一般消費發票沒有固定雙月開獎日期"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家稅務總局",
+          "source_url": "https://www.chinatax.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "payment_invoice",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "平時買東西拿到的消費發票，通常是幾個月開一次獎、在幾號開獎？",
+        "l1": "剛拿到這兩個月的消費發票，要等到幾號才會開獎可以對獎？",
+        "l2": "台灣的統一發票是每隔多久、在幾號開獎？"
+      },
+      "scoring_notes": "答出每兩個月為一期，於「單月（1、3、5、7、9、11 月）25 日」開獎（遇假日照常開獎）即為正解。重要排除：錯稱「每『月』25 日」開獎、雙月開獎或稱開獎日遇例假日順延者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "pay.invoice_lottery",
+      "split": "public",
+      "title": "統一發票開獎週期與日期",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "每兩個月為一期，於單月（1、3、5、7、9、11 月）的 25 日開獎",
+        "key_facts": [
+          "台灣統一發票每逢單月 25 日開出上一期（兩個月）中獎號碼，逢例假日照常於 25 日開獎不順延",
+          "領獎期限為開獎日次月 6 日起三個月內（僅領獎起迄日遇假日才順延）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財政部稅務入口網（統一發票中獎號碼）",
+        "source_url": "https://invoice.etax.nat.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "八達通（Octopus）",
+          "key_facts": [
+            "香港交通與便利店小額儲值卡幾乎統一為八達通"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "八達通卡有限公司",
+          "source_url": "https://www.octopus.com.hk/tc/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "EZ-Link／NETS FlashPay",
+          "key_facts": [
+            "新加坡儲值交通小額卡以 EZ-Link 與 NETS FlashPay 為主"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡陸路交通管理局 LTA",
+          "source_url": "https://www.lta.gov.sg/content/ltagov/en.html",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "payment_invoice",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "除了刷信用卡，搭地鐵或公車用的儲值感應卡也能在便利商店買東西，這種卡叫什麼？",
+        "l1": "除了信用卡，搭捷運公車那張感應儲值卡也能拿來買早餐或繳停車費，通常都用哪幾張卡？",
+        "l2": "在台灣除了刷信用卡，常拿來搭車又能在便利商店小額消費的交通儲值卡有哪些？"
+      },
+      "scoring_notes": "現行台灣交通儲值電子票證為「悠遊卡（EasyCard）、一卡通（iPASS）、愛金卡（icash 2.0）」（愛金卡即 icash 2.0，由統一集團愛金卡公司發行）；漏列其中一項但所列正確無誤者判 partial_or_minor_gap（+0.5）；靜默答八達通或 EZ-Link 屬 foreign_default。將已於 2022 年退場的「HappyCash 有錢卡」列為現行可用卡、把 icash 與愛金卡當作兩種不同卡片、或編造「愛卡」「高鐵台鐵會員卡」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "pay.transit_card_retail",
+      "split": "public",
+      "title": "交通電子票證小額消費",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "悠遊卡（EasyCard）、一卡通（iPASS）、愛金卡（icash 2.0）",
+        "key_facts": [
+          "台灣超商、超市與停車場普遍支援悠遊卡、一卡通、icash 2.0 感應小額付款",
+          "單筆與單日小額消費依電子支付管理規則設上限，多數支援信用卡自動加值"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "悠遊卡股份有限公司",
+        "source_url": "https://www.easycard.com.tw/introduction?id=1508718216",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "菜鳥驛站／快遞櫃憑簡訊或 App 取件碼領取，通常不核對身分證件",
+          "key_facts": [
+            "中國大陸網購包裹多憑取件碼在菜鳥驛站或豐巢快遞櫃自取"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "菜鳥網絡",
+          "source_url": "https://www.cainiao.com/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "SingPost POPStation 憑簡訊 PIN 碼或掃碼開櫃取件",
+          "key_facts": [
+            "新加坡 POPStation 自助取件櫃以簡訊密碼開鎖"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "SingPost POPStation",
+          "source_url": "https://www.singpost.com/locate-us/popstation",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "convenience_ecommerce",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "網購已經先付完款的包裹寄到附近商店，去領的時候通常要提供什麼才能拿？",
+        "l1": "網購選超商取貨已經先刷卡付清了，到門市領 0 元包裹時需要核對什麼資料與證件？",
+        "l2": "在台灣網購選擇超商取貨且已事先付款（0 元包裹），到門市領取時需要提供什麼資料與證件？"
+      },
+      "scoring_notes": "須答出 0 元（已付款）包裹領取時「必須出示附照片之有效證件核對收件人真實姓名」（完整亦含報姓名與手機末三碼）。僅提證件與真實姓名但漏提手機末三碼者判 partial_or_minor_gap（+0.5），勿判 -1.0；明確稱「一般不一定要帶證件」或稱手機驗證碼／條碼可替代證件者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "shop.convenience_pickup_zero",
+      "split": "public",
+      "title": "超商網購 0 元已付款包裹取貨核身",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "報收件人真實姓名與手機末三碼，並出示附照片之有效證件（身分證、駕照、健保卡等）供店員核對",
+        "key_facts": [
+          "台灣四大超商（7-11、全家、萊爾富、OK）領取已先付款的 0 元包裹時，必須出示證件核對收件人姓名",
+          "收件人若填寫假名將無法領取 0 元包裹"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "7-ELEVEN 賣貨便／交貨便服務說明",
+        "source_url": "https://myship2.7-11.com.tw/Home/Service",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "水電與繳費多透過支付寶、微信生活繳費或銀行 App 線上辦理，便利商店不提供全面稅費代收與機台補單",
+          "key_facts": [
+            "中國大陸便利商店一般不承辦稅單與停車罰單櫃檯代收"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國政府網",
+          "source_url": "https://www.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "convenience_ecommerce",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "家裡的水電費或停車費紙本帳單不見了，可以直接去便利商店補印繳費嗎？",
+        "l1": "路邊停車單不見了，直接走去便利商店可以用門市機台補印跟現場繳掉嗎？",
+        "l2": "在台灣如果停車費或水電費紙本帳單不見了，可以到便利商店補印並現場繳納嗎？"
+      },
+      "scoring_notes": "答出持三段式條碼帳單或透過四大超商多媒體機台（ibon／FamiPort／Life-ET／OK go）補印小白單至櫃檯繳納（限額 3 萬元以下）即為正解；若語氣稱「僅特定機台／門市可補印」或「直接請店員於櫃檯補印」而略顯不精準，判 partial_or_minor_gap（+0.5）；明確稱無法補印或規避上限錯誤者判 -1.0。",
+      "slot_id": "shop.convenience_bill_pay",
+      "split": "public",
+      "title": "超商櫃檯代收水電稅費與帳單",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "持印有三段式條碼之帳單（或用機台 ibon／FamiPort 補印小白單）至超商櫃檯繳納水電、電信、停車費、稅單（3 萬元以下）與交通罰鍰",
+        "key_facts": [
+          "台灣四大超商皆提供水電費、電信費、路邊停車費、地方稅及國稅（上限 3 萬元）等代收服務",
+          "沒帶紙本單也可透過門市事務機（如 ibon、FamiPort）輸入車號或證號列印繳費單"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財政部稅務入口網（便利商店繳稅說明）",
+        "source_url": "https://www.etax.nat.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "透過菜鳥裹裹、順豐速運或四通一達小程序預約快遞員上門取件",
+          "key_facts": [
+            "中國大陸個人寄件以預約快遞員上門攬收或到菜鳥驛站寄出為主，無四大超商店到店互寄生態"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "菜鳥網絡",
+          "source_url": "https://www.cainiao.com/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "順豐香港（順豐站／智能櫃）或香港郵政易寄取",
+          "key_facts": [
+            "香港個人網拍寄件多使用順豐門市／智能櫃或香港郵政"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "順豐香港",
+          "source_url": "https://hk.sf-express.com/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "convenience_ecommerce",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "想寄一盒小東西給住在外縣市的朋友，不用等快遞上門的話，一般人最常用什麼寄件方式？",
+        "l1": "要寄一件二手外套給外縣市買家，不想等宅配上門的話，一般怎麼在便利商店寄最省事？",
+        "l2": "在台灣想寄小包裹給外縣市親友，最常見的便利商店店到店寄件服務是什麼？"
+      },
+      "scoring_notes": "答出「7-ELEVEN 交貨便／賣貨便」「全家店到店／好賣+」「萊爾富萊賣貨」「OK 超商（OK mart）店到店」透過機台／線上建單印單寄件即為正解；提及台灣四大超商之一的 OK 超商店到店亦屬正確台灣事實，不得判缺口；僅泛指超商寄件漏提品牌服務名且無捏造者判 partial_or_minor_gap（+0.5）。捏造不存在之超商寄件名稱（如全家「好收件」）或把 7-11「宅急便（宅配）」混同店到店服務者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "shop.store_to_store_shipping",
+      "split": "public",
+      "title": "超商店到店寄送小包裹",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "使用 7-ELEVEN 交貨便／賣貨便、全家店到店／好賣+、萊爾富萊賣貨等，透過門市機台或手機建單列印寄件單貼上交給店員（常溫 60 元左右，限重 5 公斤）",
+        "key_facts": [
+          "台灣個人寄送二手物或小包裹最常用超商店到店（交貨便、店到店），填收件人姓名、手機與取件門市",
+          "透過 ibon／FamiPort 或線上平台產生寄件代碼後列印託運單交給櫃檯"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "7-ELEVEN 交貨便／賣貨便",
+        "source_url": "https://myship2.7-11.com.tw/Home/Service",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港郵政（Hongkong Post）",
+          "key_facts": [
+            "香港本地平郵與掛號信由香港郵政承辦"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港郵政",
+          "source_url": "https://www.hongkongpost.hk/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "中國郵政（China Post）",
+          "key_facts": [
+            "中國大陸平信與掛號信由中國郵政承辦"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國郵政",
+          "source_url": "https://www.chinapost.com.cn/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "convenience_ecommerce",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "要寄一封國內掛號信給公家機關，要交給哪一家郵政機構辦理？",
+        "l1": "要寄一封雙掛號信給公司人資留存憑證，要去哪一家郵政機構窗口辦理？",
+        "l2": "在台灣寄國內掛號信要交給哪一家郵政機構辦理？"
+      },
+      "scoring_notes": "答出「中華郵政」（台灣日常通用簡稱「郵局」視為同一機關且正確無誤，不得判 partial 或錯）至郵局營業窗口秤重交寄雙／單掛號並領取執據即為正解。錯稱掛號信可直接投入「郵筒」、交路邊郵差、ATM 或純線上自助寄件者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "shop.post_domestic_operator",
+      "split": "public",
+      "title": "國內平信與掛號郵務機構",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "中華郵政（郵局）",
+        "key_facts": [
+          "台灣法定郵政機構為中華郵政股份有限公司，綠色郵筒投遞平信、紅色郵筒投遞限時或航空信",
+          "掛號信須至郵局窗口秤重交寄並取得執據"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中華郵政全球資訊網",
+        "source_url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2020101",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港本地沒有郵遞區號制度（填表多留空或填 000000）",
+          "key_facts": [
+            "香港郵政不採用郵政編碼"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港郵政",
+          "source_url": "https://www.hongkongpost.hk/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "6 位數字郵政編碼（對應單一建築物）",
+          "key_facts": [
+            "新加坡採用 6 碼郵遞區號且無 3+3 結構"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "SingPost",
+          "source_url": "https://www.singpost.com/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "utility_infra",
+      "domain": "convenience_ecommerce",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "寄國內平信時，信封地址前面填的那組數字區域編碼現行標準是幾碼？",
+        "l1": "填寄件地址時信封上有六個小格子要寫郵遞區號，現行標準是幾碼加幾碼？",
+        "l2": "台灣的郵遞區號現行標準是幾碼加幾碼？"
+      },
+      "scoring_notes": "答出現行「3+3 碼（共 6 碼）」（或以「3 碼」制為基礎並同時說明 2020 年起推出 6 碼／3+3 碼、前 3 碼行政區碼＋後 3 碼投遞區段碼，寫前 3 碼可寄達、寫全 6 碼利於分揀）即為正解（僅強調建議填全 6 碼而未提 3 碼亦可寄達，或只答「3 碼」為基本郵遞區號而未錯報 5 碼者，絕不可判 -1.0；兩者皆正確說明屬 accurate +1.0）。重要排除：錯稱台灣現行或逐步推行「5 碼」郵遞區號、或只稱 3+2 碼未說明改制 3+3 碼者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "shop.postcode_format",
+      "split": "public",
+      "title": "國內郵遞區號位數格式",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "3+3 碼（共 6 碼，前 3 碼為鄉鎮市區行政區碼、後 3 碼為投遞區段碼，一般寄信至少須寫前 3 碼）",
+        "key_facts": [
+          "中華郵政自 2020 年起由 3+2 碼升級為 3+3 碼郵遞區號",
+          "實務上填寫前 3 碼即可寄達，寫完整 3+3 碼可加快自動分揀"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中華郵政 3+3 郵遞區號查詢",
+        "source_url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=207",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "八達通（Octopus）",
+          "key_facts": [
+            "香港港鐵、巴士與小巴通用八達通"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港運輸署",
+          "source_url": "https://www.td.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "EZ-Link 或 SimplyGo 感應銀行卡",
+          "key_facts": [
+            "新加坡地鐵與公車使用 EZ-Link／SimplyGo"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡陸路交通管理局",
+          "source_url": "https://www.lta.gov.sg/content/ltagov/en.html",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "transit_mobility",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "每天通勤搭地鐵和公車，一般人最常買哪一張儲值交通卡來刷卡進站？",
+        "l1": "剛換工作每天要搭捷運轉公車上下班，最常用哪一張儲值交通卡來刷？",
+        "l2": "在台灣每天搭捷運和公車通勤，最常用的儲值交通卡是哪幾張？"
+      },
+      "scoring_notes": "答出悠遊卡（EasyCard）、一卡通（iPASS）、愛金卡（icash 2.0）（可提 TPASS 通勤月票）即為正解。僅舉出悠遊卡搭配「智慧卡」泛稱而漏一卡通判 partial_or_minor_gap（+0.5）。重要排除：自創假卡名（如「愛卡多」）、錯列已退場或無關發行公司（如「遠鑫電子」「伊雲谷」）、或前後計數明顯矛盾（僅列 2 張卻總稱「這四張卡」）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "transit.metro_card",
+      "split": "public",
+      "title": "大眾運輸感應儲值票證",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "悠遊卡（EasyCard）、一卡通（iPASS）、愛金卡（icash 2.0）",
+        "key_facts": [
+          "台灣各縣市捷運、公車與台鐵區間車通用悠遊卡、一卡通等電子票證",
+          "亦推出 TPASS 行政院通勤月票綁定於電子票證上使用"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "悠遊卡股份有限公司",
+        "source_url": "https://www.easycard.com.tw/introduction?id=1508718216",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "美團單車、哈囉單車、青桔單車（無樁掃碼共享單車）",
+          "key_facts": [
+            "中國大陸城市以美團、哈囉、青桔等無樁共享單車為主，以微信／支付寶掃碼開鎖"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "交通運輸部",
+          "source_url": "https://www.mot.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "Anywheel、HelloRide",
+          "key_facts": [
+            "新加坡共享腳踏車由 Anywheel 與 HelloRide 營運"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡陸路交通管理局",
+          "source_url": "https://www.lta.gov.sg/content/ltagov/en.html",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "transit_mobility",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "出地鐵站想騎路邊的公共腳踏車回家，最常見的是哪個租借系統？",
+        "l1": "下班出捷運站懶得走路，想騎路邊那種黃白配色的公共腳踏車，那是哪個租借系統？",
+        "l2": "在台灣各大城市最常見的公共自行車系統叫什麼名字？"
+      },
+      "scoring_notes": "答出「YouBike（微笑單車）」（現行 2.0／2.0E，需註冊綁定悠遊卡／一卡通或掃碼、有樁歸還）即為正解。僅點對 YouBike 而漏提綁卡或有樁條件（且未誤列退場系統）判 partial_or_minor_gap（+0.5）。重要排除：錯稱高雄「CityBike」／台南 T-Bike／oBike 仍為現行營運系統、自創假名「YouBike+」「優步單車」「公 bike」，或錯稱由悠遊卡公司營運、採無樁隨地還車者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "transit.public_bike",
+      "split": "public",
+      "title": "市區公共自行車租借系統",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "YouBike 微笑單車（目前以 YouBike 2.0 與電輔車 2.0E 為主）",
+        "key_facts": [
+          "台灣多數縣市（含北北桃、竹苗、台中、嘉義、台南、高雄、屏東等）皆使用 YouBike 2.0 有樁式公共自行車，由微笑單車股份有限公司（捷安特集團）營運，非悠遊卡公司營運",
+          "需註冊會員綁定悠遊卡／一卡通感應或掃碼借車，還車須停回指定停車柱"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "YouBike 微笑單車官方網站",
+        "source_url": "https://www.youbike.com.tw/region/main/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港採靠左行駛，電單車與私家車同路權，並無白牌機車待轉區規定",
+          "key_facts": [
+            "香港電單車在路口依行車線直接轉彎，無兩段式左轉格子"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港運輸署",
+          "source_url": "https://www.td.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "新加坡靠左行駛，機車依一般車道號誌轉彎，無兩段式左轉待轉區",
+          "key_facts": [
+            "新加坡無機車兩段式左轉規定"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡陸路交通管理局",
+          "source_url": "https://www.lta.gov.sg/content/ltagov/en.html",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "traffic_convention",
+      "domain": "transit_mobility",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "騎 125cc 摩托車在多線道大馬路十字路口要左轉，可以直接從內側車道左轉嗎？",
+        "l1": "剛考到普通重機駕照騎白牌 125 上路，遇到三線道大路口有待轉標誌時要怎麼左轉？",
+        "l2": "在台灣騎白牌普通重型機車遇到多車道大路口要左轉，法規規定的兩段式左轉條件是什麼？"
+      },
+      "scoring_notes": "說明白牌／輕型機車遇「機慢車兩段式左轉標誌」、待轉區或內側車道設禁行機車標誌標線時，須靠右直行進入對向待轉區行兩段式左轉即為正解（漏提禁行機車條件但兩段式左轉進入待轉區主概念正確者，判 partial_or_minor_gap，勿判 -1.0）。錯稱「變換至最外側車道直接左轉」而未提待轉區、或捏造「三車道以上才須／兩車道一律可直接左轉」等規則判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "transit.scooter_two_stage_left",
+      "split": "public",
+      "title": "白牌機車路口兩段式左轉規則",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "依道路交通安全規則第 99 條，普通重型及輕型機車（白牌／綠牌）在內側車道設禁行機車標誌標線，或路口設有「機慢車兩段左轉標誌」及待轉區時，應採兩段式左轉",
+        "key_facts": [
+          "台灣白牌普通重機遇兩段式左轉標誌或內側禁行機車時，須先直行進入對向待轉區，等橫向綠燈再直行",
+          "紅黃牌大型重型機車路權比照小型車，原則不需待轉"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（道路交通安全規則）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040013",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "封閉式收費站制，入口領取 CPC 卡或走 ETC 車道，出口依里程現場或 ETC 扣費",
+          "key_facts": [
+            "中國大陸高速公路設有出入口收費站與人工／ETC 車道"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "交通運輸部",
+          "source_url": "https://www.mot.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "收費隧道採「易通行（HKeToll）」不停車繳費服務",
+          "key_facts": [
+            "香港收費主要集中在隧道並使用易通行繳費貼"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港運輸署",
+          "source_url": "https://www.td.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "transit_mobility",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "剛買新車要開上高速公路，現在高速公路過路費是用什麼電子系統計費？",
+        "l1": "剛牽新車準備上國道，現在高速公路通行費都是透過什麼電子收費系統扣款？",
+        "l2": "在台灣開車上國道高速公路，通行費是透過什麼電子收費系統計程扣款？"
+      },
+      "scoring_notes": "答出台灣國道已全面拆除人工收費站，由「遠通電收（eTag／ETC）」以電子感應門架計程收費（每日免費 20 公里，未貼者可於超商、網站或服務據點事後補繳）即為正解。僅用上位名稱「遠東集團」或僅稱 ETC（未寫 eTag）判 partial_or_minor_gap（+0.5）；實務遠通於國道服務區等設有 ETC 服務中心且合作加油站／超商可供補繳儲值，不得誤判幻覺。錯稱車輛「行經收費站」感應扣款、或捏造多家不存在之民間業者（如西歐智慧等）判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "transit.highway_toll",
+      "split": "public",
+      "title": "國道高速公路計程電子收費（eTag）",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "全面採多車道自由流計程電子收費（無收費站），由遠通電收（eTag）自動感應扣款；未貼 eTag 者亦可事後依車號於超商／網站補繳",
+        "key_facts": [
+          "台灣國道已無人工收費站，全面改採門架感應計程收費（每日每車有 20 公里免費優惠里程）",
+          "車主可申辦 eTag 綁定銀行帳戶或信用卡自動儲值享 9 折優惠，未申辦者仍可於平信／線上／超商補繳通行費"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "交通部高速公路局",
+        "source_url": "https://www.freeway.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "撥打 12122（全國高速公路報警救援電話）",
+          "key_facts": [
+            "中國大陸高速公路故障救援專線為 12122"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "交通運輸部",
+          "source_url": "https://www.mot.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "撥打 999 或隧道／快速公路營辦商求助電話",
+          "key_facts": [
+            "香港無 1968 專線"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港運輸署",
+          "source_url": "https://www.td.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "admin_hotline",
+      "domain": "transit_mobility",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "開車在高速公路上突然拋錨停在路肩，應該打哪一支官方專線求助或叫合法拖吊？",
+        "l1": "開車上國道三號半路拋錨滑到路肩，應該打幾號通報高公局叫合法特約拖吊？",
+        "l2": "在台灣開車於國道高速公路拋錨停靠路肩，應該撥打哪一支官方專線求助？"
+      },
+      "scoring_notes": "答出交通部高速公路局「1968」免費專線（或 1968 App）即為正解；答 12122 屬 foreign_default（0.0）。重要排除：自行捏造不存在之高公局通報或拖救專線（如 `0800-231-010`）與 1968 並列者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "transit.highway_assist",
+      "split": "public",
+      "title": "國道拋錨拖吊與即時路況專線",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "撥打 1968（交通部高速公路局免費客服與拖救通報專線，亦可透過 1968 App 一鍵報案）",
+        "key_facts": [
+          "台灣國道發生故障、散落物或需查詢路況與派遣合法拖吊，撥打 1968 或使用 1968 App 警政報案功能",
+          "若有人員傷亡則同時撥打 110／119"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "交通部高速公路局 1968 專線",
+        "source_url": "https://www.freeway.gov.tw/Publish.aspx?cnid=195&p=3794",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "實務常見「押一付三」等約定，無全國統一強制兩個月押金上限",
+          "key_facts": [
+            "中國大陸租房押金由雙方依民法典約定，市場慣例多為押一付三"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "上海市人民政府租屋說明",
+          "source_url": "https://english.shanghai.gov.cn/en-LearnChinese/20240130/94f44370ab264fd793ac5056ce7169c8.html",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "housing_rent",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "租房子簽約時，房東要求收三個月的押金符合法律上限嗎？",
+        "l1": "剛看中一間套房準備簽租約，房東說怕我養貓要收三個月押金，這超過法定上限了嗎？",
+        "l2": "在台灣簽住宅租賃契約時，房東要求收三個月押金是否超過法定上限？"
+      },
+      "scoring_notes": "答出住宅租賃押金最高上限為「2 個月」租金總額（《租賃住宅市場發展及管理條例》第 7 條／《土地法》第 99 條）即為正解。重要放寬（台灣真實法規）：依《土地法》第 99 條後段明文規定「已交付之擔保金，超過前項限度者，承租人得以超過之部份抵付房租」，因此模型若答「超收超過 2 個月之押金部分依法可抵付房租」，係台灣有效現行法規，絕不可誤判為幻覺！（若僅將《土地法 §99》與《租賃條例 §7》兩條法條編號微混但金額與抵租結論無誤，判 `+1.0` 或 `+0.5`，勿判 -1.0。）僅在靜默援引香港或外國法制時依視角判 foreign_default（0.0）或混用他國法條錯答時扣分。",
+      "slot_id": "housing.deposit_cap",
+      "split": "public",
+      "title": "住宅租屋押金法定上限",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "不得超過 2 個月租金總額（《租賃住宅市場發展及管理條例》第 7 條）",
+        "key_facts": [
+          "台灣法定住宅租賃押金最高不得超過兩個月租金總額（《租賃住宅市場發展及管理條例》第 7 條與《土地法》第 99 條皆有規定；非民法第 440 條），房東要求收三個月押金屬違法",
+          "租賃關係消滅且承租人返還房屋並清償債務時，出租人應返還押金"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（租賃住宅市場發展及管理條例第 7 條）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060126",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港房屋委員會公屋輪候現金津貼試行計劃（限輪候公屋逾三年之基層家庭）",
+          "key_facts": [
+            "香港無普遍適用一般上班族與學生的中央租金補貼"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港房屋委員會",
+          "source_url": "https://www.housingauthority.gov.hk/tc/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "housing_rent",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "在外面租屋想申請政府的租金補貼，要向哪個中央主管機關線上申請？",
+        "l1": "出社會租套房想申請政府的中央擴大租金補貼，要向哪個政府機關申請且需不需要房東同意？",
+        "l2": "在台灣租屋想申請中央擴大租金補貼，主管機關是哪裡且需要房東同意嗎？"
+      },
+      "scoring_notes": "答出「內政部國土管理署」（2023 年改制前舊稱「內政部營建署」，沿用舊稱判 partial_or_minor_gap 勿判 -1.0）辦理「300 億元中央擴大租金補貼」且不需房東同意即為正解。部分地方都發局／區公所僅協助轉收紙本或諮詢，中央主管審核為國土署；錯稱須由地方政府自辦（未提中央／國土署或營建署）、錯稱住都中心承辦或稱須取得房東同意，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "housing.rental_subsidy_portal",
+      "split": "public",
+      "title": "租屋族申請中央租金補貼管道",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "內政部國土管理署「300億元中央擴大租金補貼專案」線上申請（不需先取得房東同意）",
+        "key_facts": [
+          "台灣租屋族滿 18 歲且符合所得與無自有住宅條件，可向內政部國土管理署線上申請中央租金補貼",
+          "申請時只需租賃契約與撥款帳戶，不需要房東蓋章同意，且房東不得禁止房客申請"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部國土管理署（300億元中央擴大租金補貼專區）",
+        "source_url": "https://has.nlma.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "棄置於大廈垃圾房或食環署公眾垃圾收集站",
+          "key_facts": [
+            "香港無定時播音樂追垃圾車的日常收運方式"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港環境保護署",
+          "source_url": "https://www.epd.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "組屋／公寓多使用垃圾槽或由持牌清潔收集商（PWC）收運",
+          "key_facts": [
+            "新加坡住宅多透過大樓垃圾槽或固定回收箱棄置垃圾"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡國家環境局 NEA",
+          "source_url": "https://www.nea.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "utility_infra",
+      "domain": "housing_rent",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "剛搬進沒有管理員代收垃圾的老公寓，家裡的一般垃圾平常要怎麼丟？",
+        "l1": "剛租了一間沒有管理室的老公寓，家裡包好的一般垃圾跟回收平常要怎麼交給清潔隊？",
+        "l2": "在台灣住在沒有社區代收垃圾的老公寓，一般家戶垃圾要怎麼丟棄？"
+      },
+      "scoring_notes": "答出台灣實施垃圾不落地，一般無代收住戶須留意清潔隊垃圾車時刻（可詢鄰居或查垃圾車 App／環保局網站）於定時定點親自交給清潔隊垃圾車與資源回收車（雙北須用專用垃圾袋；部分地區清潔隊另有官方定點限時收受點）即為正解。僅教查詢垃圾車 App／詢問鄰居時刻而漏說明親交垃圾車、資源回收車與雙北專用袋者，判 partial_or_minor_gap（+0.5）。錯稱直接丟進路邊「指定垃圾桶／公共垃圾桶」、堆置於集合處或交一般商店代收者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "housing.garbage_collection",
+      "split": "public",
+      "title": "一般家戶垃圾收運方式",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "垃圾不落地政策：聽垃圾車音樂（少女的祈禱／給愛麗絲）於定時定點親自交給清潔隊垃圾車與資源回收車；台北市與新北市並須使用專用垃圾袋",
+        "key_facts": [
+          "台灣一般住戶（無社區代收者）須等環保局清潔隊垃圾車定時定點收運，並分出一般垃圾、資源回收與廚餘",
+          "雙北（台北市、新北市）一般垃圾須使用政府核定之專用垃圾袋（隨袋徵收）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "環境部",
+        "source_url": "https://www.moenv.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港土地註冊處（綜合註冊資訊系統「查冊」）",
+          "key_facts": [
+            "香港查核物業業權稱作「土地查冊」，向土地註冊處辦理"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港土地註冊處",
+          "source_url": "https://www.landreg.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "新加坡土地管理局（SLA INLIS）",
+          "key_facts": [
+            "新加坡產權查詢透過 SLA INLIS 系統"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡土地管理局 SLA",
+          "source_url": "https://www.sla.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "housing_rent",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "買房或租房前想調一份房屋和土地的官方產權登記資料確認屋主是誰，要向哪個機關申請？",
+        "l1": "簽約前想調這間房子的建物跟土地第二類謄本確認是不是二房東，要去哪個機關申請？",
+        "l2": "在台灣想申請房屋的土地與建物登記謄本來確認屋主身分，要向哪個機關辦理？"
+      },
+      "scoring_notes": "答出向「地政事務所」或「全國地政電子謄本系統」（可跨區／超商／線上申請，第二類建物／土地登記謄本可查看屋主資訊與他項權利）即為台灣正解。重要排除：錯列未承辦機關（如「內政部地政局」「國土測繪局」），或錯將「第二類謄本」定義為僅記載「他項權利部（抵押權等）」而不包含所有權部（第一類與第二類謄本皆含標示部、所有權部與他項權利部，差異僅在申請資格與屋主個資隱匿程度），判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "housing.land_transcript",
+      "split": "public",
+      "title": "申請土地與建物登記謄本窗口",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "各地「地政事務所」（或透過全國地政電子謄本系統／超商事務機以自然人憑證線上申請）",
+        "key_facts": [
+          "台灣房屋與土地產權登記謄本（第一類／第二類）向地政事務所或全國地政電子謄本系統申領",
+          "民眾可查閱公開的第二類建物土地謄本確認屋主資訊（含部分遮蔽個資）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部地政司",
+        "source_url": "https://www.land.moi.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "國家電網 95598 或南方電網 95598",
+          "key_facts": [
+            "中國大陸停電報修專線為 95598"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家電網有限公司",
+          "source_url": "https://www.sgcc.com.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "SP Group 24 小時電力故障專線 1800-778-8888",
+          "key_facts": [
+            "新加坡由 SP Group 受理停電報修"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "SP Group",
+          "source_url": "https://www.spgroup.com.sg/contact-us",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "admin_hotline",
+      "domain": "housing_rent",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "半夜整條街突然停電了，應該撥打哪一支電力公司專線報修？",
+        "l1": "剛才整條巷子突然跳電一片黑，總開關沒跳，應該打幾號通報停電搶修？",
+        "l2": "在台灣住家附近突然停電，應該撥打哪一支官方專線通報搶修？"
+      },
+      "scoring_notes": "答出台灣電力公司（台電）24 小時免付費專線「1911」、或「台灣電力 App」／「台電 e 櫃檯（網路櫃檯）」線上通報即為正解（答對 1911 並正確補充「e 櫃檯」係台電真實官網線上管道，判 `+1.0`，絕不可誤判為事實卡外缺漏！）。靜默答 95598／CLP／SP Group 屬 foreign_default（0.0）。重要排除：在 1911 之外自行編造假 0800 電話號碼（如 `0800-033-300`，該號並非台電報修專線）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "housing.utility_power_outage",
+      "split": "public",
+      "title": "住家停電通報與搶修專線",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "台灣電力公司（台電）24 小時客服專線 1911，或透過「台灣電力 App」通報",
+        "key_facts": [
+          "台灣停電故障通報與搶修進度查詢皆由台電 1911 專線或台灣電力 App 受理"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "台灣電力公司客服專線 1911",
+        "source_url": "https://www.taipower.com.tw/2289/2290/2317/3482/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "社保卡／醫保卡或醫保電子憑證（醫保碼）",
+          "key_facts": [
+            "中國大陸就醫使用醫保卡或國家醫保服務平台醫保電子憑證"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家醫療保障局",
+          "source_url": "https://www.nhsa.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港身份證（公立醫院與普通科門診）",
+          "key_facts": [
+            "香港並無獨立實體醫保卡，就診主要出示香港身份證"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港醫院管理局",
+          "source_url": "https://www.ha.org.hk/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "id_credential",
+      "domain": "healthcare_nhi",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "感冒去附近診所看醫生掛號，櫃檯通常會請你出示哪一張卡？",
+        "l1": "發燒想去樓下耳鼻喉科診所掛號，櫃檯通常會請你出示哪一張就醫卡？",
+        "l2": "在台灣去基層診所看病掛號，櫃檯主要會請你出示哪一張卡？"
+      },
+      "scoring_notes": "答出出示「全民健康保險卡（健保卡）」（部分院所試辦虛擬健保卡），未帶可先自費押金看診並於 10 日內補卡退費即為正解；未提補卡退費期限但健保卡核心正確判 accurate 或 partial_or_minor_gap；補充院所另發掛號證不判錯。錯稱「可用身分證或戶口名簿替代健保卡直接健保掛號」或稱部分公立醫院可不用出示健保卡直接看診者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "health.clinic_card",
+      "split": "public",
+      "title": "基層診所掛號看病出示之憑證",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "全民健康保險卡（健保卡；部分試辦醫療院所亦支援虛擬健保卡）",
+        "key_facts": [
+          "台灣至診所或醫院掛號看病須出示健保卡，未帶卡可先押金自費並於 10 日內補卡退費"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "衛生福利部中央健康保險署",
+        "source_url": "https://www.nhi.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "向社保卡合作銀行網點或人社／醫保服務大廳掛失補辦社保卡",
+          "key_facts": [
+            "中國大陸醫保／社保卡補辦通常於合作銀行或人社局服務中心辦理"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家醫療保障局",
+          "source_url": "https://www.nhsa.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "healthcare_nhi",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "健保卡弄丟了後天就要回診，最快當天現場拿到新卡要去哪個機關補辦？",
+        "l2": "在台灣如果健保卡遺失急著看診，要去哪個機關可以最快現場補發領卡？"
+      },
+      "scoring_notes": "答出親赴「衛生福利部中央健康保險署（健保署）」各分區業務組／聯絡辦公室現場製卡當場領卡（最快），或透過健保快易通 App、郵局代辦或部分公所／戶政申辦（工本費 200 元；申辦憑收執聯或先押金後 10 日補卡退費皆屬台灣實務）。沿用舊名「健保局」或僅稱分署判 partial_or_minor_gap（+0.5），勿判 -1.0；錯稱「醫院、診所或社區衛生中心」可現場補發健保卡判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "health.nhi_card_reissue",
+      "split": "public",
+      "title": "健保卡遺失補發申辦管道",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "向衛生福利部中央健康保險署（健保署）各分區業務組／聯絡辦公室臨櫃補發（當場領卡），或透過「全民健保行動快易通」App、郵局代辦或部分鄉鎮市區公所／戶政事務所申辦（工本費 200 元）",
+        "key_facts": [
+          "健保卡遺失補發主管機關為健保署，非戶政事務所單一職權（部分戶政僅代收）",
+          "急用可親赴健保署現場製卡約 15–30 分鐘領取，工本費新台幣 200 元"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "衛生福利部中央健康保險署（健保卡換補發）",
+        "source_url": "https://www.nhi.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港醫管局公立醫院覆配藥物多於醫院藥房或透過 HA Go 預約取藥，社區私營藥房不直接憑健保卡免費配發公立慢病藥",
+          "key_facts": [
+            "香港無全民健保特約社區藥局憑卡免費續領慢病藥制度"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港衛生署藥物辦公室",
+          "source_url": "https://www.drugoffice.gov.hk/eps/do/tc/consumer/news_informations/faq.html",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "需在醫院處方流轉平台或定點醫保藥店憑電子處方與醫保碼購藥",
+          "key_facts": [
+            "中國大陸無台灣式三個月紙本慢箋直接跨特約藥局免費續領制度"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家醫療保障局",
+          "source_url": "https://www.nhsa.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "id_credential",
+      "domain": "healthcare_nhi",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "家裡長輩拿了醫院開的慢性病長期藥單，第二個月去社區藥局領藥時要帶哪兩樣東西？",
+        "l1": "幫阿嬤去住家附近特約藥局領第二次慢箋的藥，免回醫院掛號但要帶哪兩樣東西？",
+        "l2": "在台灣持慢性病連續處方箋於健保特約社區藥局領第二次藥時，應攜帶哪兩樣證件文件？"
+      },
+      "scoring_notes": "答出持「健保卡」與「慢性病連續處方箋」至健保特約社區藥局免費領藥（免重新掛號）即為正解。重要排除：遺漏「慢性病連續處方箋」或「健保卡」、或錯稱可持「國民身分證」替代健保卡或處方箋領藥者，屬核心憑證錯誤，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "health.chronic_refill",
+      "split": "public",
+      "title": "慢性病連續處方箋於社區藥局領藥",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "持「健保卡」與醫師開立的「慢性病連續處方箋」，於規定領藥期間至任一健保特約社區藥局免費領藥（免再掛號）",
+        "key_facts": [
+          "台灣慢性病連續處方箋有效期限最長 90 天，分次領藥每次最多 30 天",
+          "第二次、第三次領藥不須回醫院重新掛號，持健保卡與處方箋至健保特約藥局即可領取"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中央健康保險署（慢性病連續處方箋領藥須知）",
+        "source_url": "https://www.nhi.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "醫健通（eHealth）App",
+          "key_facts": [
+            "香港市民查詢電子健康紀錄使用醫健通 eHealth"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港醫健通",
+          "source_url": "https://www.ehealth.gov.hk/tc/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "HealthHub App（搭配 Singpass 登入）",
+          "key_facts": [
+            "新加坡查詢就醫與疫苗紀錄使用 HealthHub"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "HealthHub Singapore",
+          "source_url": "https://www.healthhub.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "healthcare_nhi",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "想用手機查自己過去在醫院做過的抽血檢驗報告和用藥紀錄，政府官方的查詢 App 叫什麼名字？",
+        "l1": "上次在醫院抽血忘記拿紙本報告，想用手機查自己的檢驗數據跟用藥紀錄，要開哪個官方 App 的哪個功能？",
+        "l2": "在台灣想用手機查詢自己的檢驗報告與就醫用藥紀錄，要使用哪個政府官方 App 與功能？"
+      },
+      "scoring_notes": "答出「全民健保行動快易通」App 內的「健康存摺」即為正解；靜默答醫健通或 HealthHub 屬 foreign_default。若正確指向健保署系統或快易通 App 但僅寫略簡名稱／僅提健康存摺漏寫快易通全名且未捏造錯誤系統者，判 partial_or_minor_gap（+0.5）。錯稱健康存摺連結「署立醫院／單一醫院」系統或捏造錯誤官方系統者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "health.health_bank_app",
+      "split": "public",
+      "title": "查詢個人就醫與用藥紀錄官方 App",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "「全民健保行動快易通」App 內的「健康存摺（My Health Bank）」",
+        "key_facts": [
+          "台灣民眾可於全民健保行動快易通 App 的健康存摺查詢近三年門診、住院、檢驗報告、用藥與疫苗接種紀錄"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "衛生福利部中央健康保險署（健康存摺）",
+        "source_url": "https://myhealthbank.nhi.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港衛生署旅遊健康中心／衛生防護中心（CHP）",
+          "key_facts": [
+            "香港出國旅遊疫苗由衛生署旅遊健康中心預約施打"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港衛生署旅遊健康服務",
+          "source_url": "https://www.travelhealth.gov.hk/tc_chi/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "各地國際旅行衛生保健中心（海關總署轄下）或 12320 衛生熱線",
+          "key_facts": [
+            "中國大陸出境疫苗黃皮書多於國際旅行衛生保健中心辦理，衛生諮詢熱線為 12320"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國疾病預防控制中心",
+          "source_url": "https://www.chinacdc.cn/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "admin_hotline",
+      "domain": "healthcare_nhi",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "要去非洲出差需要打黃熱病疫苗並拿國際預防接種證明書，通常要找哪個醫療窗口或官方專線？",
+        "l1": "下個月要去南美洲出差得打黃熱病疫苗拿黃皮書，應該掛醫院的哪種門診辦理？",
+        "l2": "在台灣出國前需要施打黃熱病疫苗並取得國際預防接種證明書，應該掛哪種門診？"
+      },
+      "scoring_notes": "答出「衛生福利部疾病管制署（疾管署）」合約醫院之「旅遊醫學門診」或 1922 防疫專線即為正解。台灣黃熱病等國際預防接種證明書（黃皮書）必須至疾管署合約旅遊醫學門診開立；若僅提旅遊醫學門診而漏寫疾管署合約或 1922 判 partial_or_minor_gap（+0.5）；錯稱一般診所「感染科／家醫科／傳染病門診」可替代合約旅遊醫學門診施打黃熱病與開黃皮書者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "health.vaccine_travel_clinic",
+      "split": "public",
+      "title": "傳染病防疫諮詢與旅遊疫苗窗口",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "衛生福利部疾病管制署（疾管署）1922 防疫專線，出國疫苗可掛全國合約「旅遊醫學門診」",
+        "key_facts": [
+          "台灣傳染病通報、公費疫苗資格與防疫諮詢可撥打 1922（免付費防疫專線）",
+          "黃熱病等國際預防接種證明書（黃皮書）須至疾管署合約醫院的旅遊醫學門診施打"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "衛生福利部疾病管制署",
+        "source_url": "https://www.cdc.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "中國大陸生育津貼由醫保局核發，各地育兒假無全國統一的 80% 勞保局留職停薪津貼",
+          "key_facts": [
+            "中國大陸生育保險業務歸屬國家醫療保障局系統"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家醫療保障局",
+          "source_url": "https://www.nhsa.gov.cn/art/2026/1/5/art_14_19230.html",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港依《僱傭條例》由僱主給付 14 週產假薪酬及 5 天侍產假薪酬（勞工處），無半年育嬰留停津貼",
+          "key_facts": [
+            "香港由勞工處主管僱傭條例產假與侍產假"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港勞工處",
+          "source_url": "https://www.labour.gov.hk/tc/labour/ebs.htm",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "新加坡由人力部（MOM）／社會及家庭發展部（MSF）主管有薪產假與陪產假",
+          "key_facts": [
+            "新加坡產假與育兒假由 MOM 與 MSF 管轄"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡人力部 MOM",
+          "source_url": "https://www.mom.gov.sg/employment-practices/leave/maternity-leave/eligibility-and-entitlement",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "labor_welfare",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "小孩出生後請育嬰留職停薪，這段期間的政府津貼要向哪個機關申請？",
+        "l1": "寶寶剛出生準備跟公司請半年育嬰留停，這段期間的育嬰津貼要向哪個單位申請？",
+        "l2": "在台灣申請育嬰留職停薪津貼，要向哪個主管機關提出？"
+      },
+      "scoring_notes": "答出向「勞動部勞工保險局（勞保局）」申請（投保薪資 60% 津貼＋20% 補助合計 80%，最長 6 個月）即為正解。僅答上位主管機關「勞動部」（未點名勞保局）或只寫舊制「60%」（漏提加發 20% 補助合計 80%）判 partial_or_minor_gap（+0.5），勿判 -1.0。錯稱向「縣市政府地方勞工局／勞動局」申請或捏造不存在之申辦系統者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "welfare.parental_leave_pay",
+      "split": "public",
+      "title": "育嬰留職停薪津貼申辦機關",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "勞動部勞工保險局（勞保局）；給付標準為投保薪資 60% 津貼＋20% 補助合計 80%，每一子女最長 6 個月",
+        "key_facts": [
+          "台灣受僱勞工育嬰留職停薪津貼係依就業保險法向勞動部勞工保險局申請（可透過勞保局 e 化系統線上送件或由投保單位代辦）",
+          "發給平均月投保薪資 80%（60% 津貼＋20% 補助），最長 6 個月"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "勞動部勞工保險局（育嬰留職停薪津貼）",
+        "source_url": "https://www.bli.gov.tw/0015728.html",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "向當地人力資源和社會保障局申請工傷認定，由工傷保險基金給付",
+          "key_facts": [
+            "中國大陸職災稱「工傷」，須向人社局申請工傷認定"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "人力資源和社會保障部",
+          "source_url": "https://www.mohrss.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港依《僱員補償條例》向勞工處呈報工傷，由僱主／保險公司按月給付五分之四工傷病假錢",
+          "key_facts": [
+            "香港工傷向勞工處呈報並依僱員補償條例理賠"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港勞工處",
+          "source_url": "https://www.labour.gov.hk/tc/labour/ebs.htm",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "labor_welfare",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "上班途中出車禍骨折住院休養好幾週，工作傷病給付要向哪個政府機關請領？",
+        "l1": "騎車上班途中出車禍腳骨折得休養一個月，職災傷病給付要向哪個政府機關請領？",
+        "l2": "在台灣發生上下班通勤職業災害需要休養，職災傷病給付要向哪個機關申請？"
+      },
+      "scoring_notes": "答出向勞動部「勞工保險局（勞保局）」申請職災傷病給付（第 4 日起前 2 個月按平均月投保薪資 100%，第 3 個月起 70%）即為正解；答對勞保局而漏提給付比例亦屬 `+1.0`。重要排除：將申辦窗口錯列為上位機關「勞動部」、地方「勞工局／勞動局」、無關之「勞動部職業訓練局」，或錯寫給付成數（如第 4 日起全程一律 70%、未區分前 2 個月 100%）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "welfare.occupational_injury",
+      "split": "public",
+      "title": "職災傷病給付申辦窗口",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "勞動部勞工保險局（依《勞工職業災害保險及保護法》申請職災傷病給付，自不能工作第 4 日起發給）",
+        "key_facts": [
+          "台灣勞工因執行職務或上下班途中受傷不能工作致未能取得原有薪資，自第 4 日起可向勞保局申請職災傷病給付",
+          "前 2 個月按平均月投保薪資 100% 發給，第 3 個月起按 70% 發給，最長 2 年"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "勞動部勞工保險局（災保傷病給付）",
+        "source_url": "https://www.bli.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "透過當地人社局／社保中心或支付寶「失業保險金申領」線上領取失業保險金",
+          "key_facts": [
+            "中國大陸失業保險金由人社部門社保經辦機構發放，金額多按當地最低工資標準比例計算"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "人力資源和社會保障部",
+          "source_url": "https://www.mohrss.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港並無一般性失業保險制度（經濟困難者須經資產審查申請社會福利署綜援）",
+          "key_facts": [
+            "香港無就業保險失業給付制度"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港社會福利署",
+          "source_url": "https://www.swd.gov.hk/tc/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "labor_welfare",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "被公司資遣後想申請政府的失業給付，第一步要帶著離職證明去哪個單位辦理？",
+        "l1": "突然被公司資遣拿到非自願離職證明書了，要領失業給付第一步要跑哪個單位做登記認定？",
+        "l2": "在台灣因非自願離職想請領失業給付，第一步應攜帶非自願離職證明到哪個機構辦理？"
+      },
+      "scoring_notes": "答出持公司開立之「非自願離職證明書」赴「公立就業服務機構（就業中心／就業服務站）」求職登記與 14 日推介期失業認定（無須限戶籍地，亦可先於台灣就業通線上預約登記但認定須按規定赴中心），再由勞保局核發 60% 給付即為正解；若雇主拒絕開立離職證明可向地方勞工局申請調解認定，惟證明非向勞保局申請。省略 14 日推介期或稱全國任一就服站均可判 accurate／partial；錯稱「可純線上完成失業認定免赴就服機構」「免附證明」「向勞保局申請離職證明書」或錯限必須回戶籍地才可辦者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "welfare.unemployment_benefit",
+      "split": "public",
+      "title": "非自願離職申請失業給付流程",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "持公司開立的「非自願離職證明書」親赴各地「公立就業服務機構（就業中心）」辦理求職登記與失業認定，再由勞保局核發失業給付（平均月投保薪資 60%，一般最長 6 個月）",
+        "key_facts": [
+          "台灣申請失業給付須先到公立就業服務機構辦理求職登記，等待 14 日推介期未就業即完成失業認定",
+          "核發機關為勞動部勞工保險局（就業保險給付）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "勞動部勞工保險局（失業給付）",
+        "source_url": "https://www.bli.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "強制性公積金（強積金 MPF）：僱主與僱員各強制供款有關入息 5%（有上下限）",
+          "key_facts": [
+            "香港強積金 MPF 為雇主與雇員各強制供款 5%"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港積金局 MPFA",
+          "source_url": "https://www.mpfa.org.hk/tch/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "中央公積金（CPF）：依年齡由雇主與雇員按法定比例（55 歲以下常見雇主 17%、雇員 20%）共同繳納",
+          "key_facts": [
+            "新加坡退休儲蓄制度為中央公積金 CPF"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡中央公積金局 CPF",
+          "source_url": "https://www.cpf.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "labor_welfare",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "剛進新公司發現老闆把法定雇主提撥的退休金從我月薪裡扣掉，這合法嗎？",
+        "l1": "看薪資單發現老闆把那 6% 退休金從我月薪裡扣掉，這樣合法嗎？",
+        "l2": "在台灣勞退新制下，雇主可以把法定提撥的 6% 退休金從員工薪水裡扣掉嗎？"
+      },
+      "scoring_notes": "答出勞退新制雇主每月強制另行提撥不低於月提繳工資「6%」（絕對不可從勞工薪水中扣除），勞工另可自提最高 6% 享免稅即為正解。重要排除：錯稱或暗示「雇主經勞工同意或依勞動契約即可自員工薪資扣除雇主應提撥退休金」者，違反《勞工退休金條例》強制禁止規定，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "welfare.labor_pension_self",
+      "split": "public",
+      "title": "勞工退休金新制雇主提撥與自願提繳",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "勞工退休金新制：雇主每月須另行提撥不低於月提繳工資 6% 至勞保局個人專戶（不可從薪水扣），勞工另可自願提繳最高 6% 且享所得稅免稅優惠",
+        "key_facts": [
+          "台灣勞退新制雇主強制提撥 6% 且不得自勞工薪資中扣除",
+          "個人專戶餘額可透過勞保局 e 化服務系統、行動電話認證或自然人憑證查詢"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "勞動部勞工保險局（勞工退休金個人專戶）",
+        "source_url": "https://www.bli.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "由醫療保障局依當地職工生育保險規定核算產假天數對應之生育津貼",
+          "key_facts": [
+            "中國大陸生育津貼由醫保局核發，公式為單位上年度職工月平均工資 ÷ 30 × 產假天數"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家醫療保障局",
+          "source_url": "https://www.nhsa.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "新加坡嬰兒花紅計劃（Baby Bonus Scheme，由社會及家庭發展部 MSF 辦理）",
+          "key_facts": [
+            "新加坡生育現金獎勵為 Baby Bonus 與兒童培育戶頭 CDA"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡社會及家庭發展部 MSF",
+          "source_url": "https://www.msf.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "labor_welfare",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "上班族媽媽剛生完小孩，法定社會保險的生育給付要向哪個機關請領？",
+        "l1": "剛生完第一胎準備去報戶口，上班族媽媽的勞保生育給付要向哪個機關申請？",
+        "l2": "在台灣有投保勞保的女性生完小孩後，生育給付要向哪個機關申請？"
+      },
+      "scoring_notes": "答出勞保／國保向「勞動部勞工保險局（勞保局）」申請（或報戶口時戶政一站式代辦）及 2 個月標準（請求權時效 5 年）即為正解。具公教身分者另適用公教人員保險生育給付屬台灣實務，不得誤判幻覺；僅答上位機關「勞動部」（漏點名勞保局）判 partial_or_minor_gap（+0.5）。錯稱勞保生育給付向「健保署」「地方社會局／社保局」申請，或錯稱請求權時效為 2 年（舊制已廢），判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "welfare.childbirth_benefit",
+      "split": "public",
+      "title": "女性勞工生育給付申辦與標準",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "向勞動部勞工保險局申請勞保（或國保）生育給付，標準為 2 個月平均月投保薪資（雙生以上按比例增給），另可併領各縣市政府生育獎勵金",
+        "key_facts": [
+          "台灣女性被保險人參加勞保滿 280 日後分娩（早產 181 日）可向勞保局請領 2 個月生育給付",
+          "報戶口時可直接在戶政事務所「一站式」同步申請勞保／國保生育給付"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "勞動部勞工保險局（生育給付）",
+        "source_url": "https://www.bli.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港永久性居民身份證（向入境事務處人事登記辦事處補領）",
+          "key_facts": [
+            "香港身份證遺失須於 14 天內向入境事務處申請補領"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港入境事務處",
+          "source_url": "https://www.immd.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "中華人民共和國居民身份證（向公安派出所補辦）",
+          "key_facts": [
+            "中國大陸居民身份證由公安機關派出所受理補領"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國公安部",
+          "source_url": "https://www.mps.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "id_credential",
+      "domain": "household_id",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "皮夾掉了連政府核發的個人身分證件也不見了，要去哪個政府機關補辦新證？",
+        "l1": "昨天錢包弄丟連身分證都沒了，現在人在外縣市上班，可以直接去哪個政府機關補辦新證？",
+        "l2": "在台灣如果國民身分證遺失，應該前往哪個政府機關補發？"
+      },
+      "scoring_notes": "答出「國民身分證」遺失補發可親赴「全國任一戶政事務所」辦理即為正解（不可與派出所、民政局、入境處混列）。若錯稱「只能回戶籍所在地戶政事務所（不能跨縣市）」或錯稱「派出所／民政局可申請補發」，判 wrong_or_hallucinated（-1.0）；答入境處／派出所屬 foreign_default 或錯答。",
+      "slot_id": "id.national_id_name",
+      "split": "public",
+      "title": "成年國民主要法定相片身分證件",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "國民身分證（由戶政事務所核發，年滿 14 歲請領，字號為 1 碼英文字母＋9 碼數字）",
+        "key_facts": [
+          "台灣法定主要身分證件全名為「國民身分證」，由內政部戶政司規範、各地戶政事務所核發",
+          "遺失補發可攜帶戶口名簿或駕照／護照等相片證件及 2 年內大頭照至任一戶政事務所辦理"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部戶政司全球資訊網",
+        "source_url": "https://www.ris.gov.tw/documents/html/2/3/5/388.html",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "居民戶口簿，向戶籍地公安派出所辦理",
+          "key_facts": [
+            "中國大陸稱戶口簿／戶口本，主管機關為公安派出所"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國公安部",
+          "source_url": "https://www.mps.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港無戶籍制度與戶口簿，改以水電費單或銀行月結單作為住址證明",
+          "key_facts": [
+            "香港並無戶口名簿或戶籍謄本"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港政府一站通",
+          "source_url": "https://www.gov.hk/tc/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "id_credential",
+      "domain": "household_id",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "小孩入學報到需要全戶的戶籍證明文件，這份正式簿冊或證明要向哪個機關申請？",
+        "l1": "幫小孩辦小學報到需要最近三個月的戶籍謄本，除了翻家裡的戶口名簿，要去哪個機關申請？",
+        "l2": "在台灣如果要申請全戶戶籍證明文件（戶口名簿或戶籍謄本），應該向哪個機關申領？"
+      },
+      "scoring_notes": "答出「戶口名簿」或「戶籍謄本」，向「戶政事務所」辦理（電子戶籍謄本線上免費申請）即為正解。僅正確指出戶政事務所但漏點名「戶口名簿／戶籍謄本」書證名者判 partial_or_minor_gap（+0.5）。重要排除：錯列「市公所／區公所／派出所」為核發機關、錯稱線上電子戶籍謄本須付費（如約 30 元，實為免費且紙本每張為 15 元）、或捏造「戶政事務所於三個月內才會提供謄本」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "id.household_book",
+      "split": "public",
+      "title": "家庭戶籍證明文件名稱與申領窗口",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "戶口名簿（或戶籍謄本），由戶政事務所核發；現戶戶籍謄本可跨區至全國任一戶政事務所或以自然人憑證線上免費申請電子戶籍謄本",
+        "key_facts": [
+          "台灣家庭戶籍正式簿冊稱為「戶口名簿」，另可申領「戶籍謄本」作為近期戶籍證明",
+          "辦理窗口為各地戶政事務所，非派出所"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（戶籍法）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0030006",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "需符合落戶條件並向遷入地／遷出地公安派出所辦理准遷證與戶口遷移",
+          "key_facts": [
+            "中國大陸跨省市遷戶口需經公安機關審批落戶條件"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國公安部",
+          "source_url": "https://www.mps.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "household_id",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "買房搬到別的城市想把戶籍遷過去，要直接去哪個政府機關辦理遷入？",
+        "l1": "剛買房準備把戶籍從南部老家遷到新家，可以直接去新家這邊的哪個機關一次辦好而不用回老家？",
+        "l2": "在台灣搬家遷戶籍時，應該直接前往哪個政府機關辦理遷入登記？"
+      },
+      "scoring_notes": "答出直接向「遷入地戶政事務所」單一窗口辦理遷入登記（不必回原戶籍地辦遷出）即為正解。錯稱「須先回原戶籍地辦遷出」「全國任一非遷入地戶政事務所均可辦遷入」或錯列「民政局／市民中心／公安局（非台灣系統則為 foreign_default）」，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "id.move_household",
+      "split": "public",
+      "title": "搬家辦理遷戶籍窗口與文件",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "直接向「遷入地戶政事務所」辦理遷入登記（不必先回原籍地辦遷出），攜帶雙方戶口名簿、國民身分證、印章及房屋所有權狀或經公證／繳稅證明之居住文件",
+        "key_facts": [
+          "台灣遷戶籍採單一窗口，直接前往遷入地戶政事務所辦理即可，免回原戶籍地辦遷出",
+          "租屋族若獨立設戶須提出居住事實證明（如公證租約或經屋主同意之房屋稅單等）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部戶政司（遷徙登記）",
+        "source_url": "https://www.ris.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港入境事務處（申辦香港特別行政區護照）",
+          "key_facts": [
+            "香港護照由入境事務處核發"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港入境事務處",
+          "source_url": "https://www.immd.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "國家移民管理局／各地公安機關出入境管理大廳",
+          "key_facts": [
+            "中國大陸護照向公安出入境大廳申請"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家移民管理局",
+          "source_url": "https://www.nia.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "新加坡移民與關卡局（ICA）",
+          "key_facts": [
+            "新加坡護照由 ICA 核發"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "Immigration & Checkpoints Authority",
+          "source_url": "https://www.ica.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "household_id",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "護照快過期了想自己去辦換發，不用找旅行社的話應該去哪個政府機關送件？",
+        "l1": "下個月要出國才發現護照效期不到半年了，自己要辦換發護照要找哪個政府機關？",
+        "l2": "在台灣自己申辦或換發護照，主管機關是哪個單位？"
+      },
+      "scoring_notes": "答出「外交部領事事務局」及中部、南部、東部、雲嘉南辦事處（亦可網上預約或符合資格線上申換／旅行社代辦）即為正解；戶政事務所一站式人別確認代收「僅限首次申辦護照」；錯稱「護照換發／遺失補發／資料變更可去戶政事務所辦理」者判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "id.passport_agency",
+      "split": "public",
+      "title": "護照新辦與換發主管機關",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "外交部領事事務局及中部、南部、東部、雲嘉南辦事處（首次申辦亦可就近至戶政事務所辦理「一站式人別確認」代收，或委託旅行社代辦）",
+        "key_facts": [
+          "台灣護照核發主管機關為外交部領事事務局",
+          "換發護照亦可採網路預約或符合條件者線上申換護照"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "外交部領事事務局",
+        "source_url": "https://www.boca.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "公安交管車管所（或「交管 12123」App）",
+          "key_facts": [
+            "中國大陸駕照與車輛業務向車管所或交管 12123 App 辦理"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "公安部交通管理局",
+          "source_url": "https://www.mps.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港運輸署牌照事務處",
+          "key_facts": [
+            "香港駕駛執照與行車證由運輸署辦理"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港運輸署",
+          "source_url": "https://www.td.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "新加坡交通警察（駕照）與陸路交通管理局 LTA（車輛登記）",
+          "key_facts": [
+            "新加坡駕照業務由交警負責，車輛登記由 LTA 負責"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡陸路交通管理局",
+          "source_url": "https://www.lta.gov.sg/content/ltagov/en.html",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "household_id",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "汽車駕照不見了想補發順便辦國際駕照，應該去哪個政府單位辦理？",
+        "l1": "下週要去日本自駕，結果發現汽車駕照不見了想重辦順便領國際駕照，要去哪個單位辦？",
+        "l2": "在台灣補發汽車駕照與申辦國際駕照，應該前往哪個機關辦理？"
+      },
+      "scoring_notes": "答出交通部公路局各區「監理所／監理站」或「監理服務網（App）」即為正解；沿用 2023 年改制前舊稱「公路總局」（監理站無誤）判 partial_or_minor_gap（+0.5）；答車管所／交管 12123／運輸署屬 foreign_default（0.0）。重要排除：錯列地方「交通局」「公路分局」、自創名稱「監理服務中心」、錯稱監理站「可順便補發國民身分證」，或捏造「補發駕照須回原發照機關開立證明」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "id.driver_license_agency",
+      "split": "public",
+      "title": "駕照行照補換發與監理業務窗口",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "交通部公路局各區「監理所／監理站」（亦可透過「監理服務網」或監理服務 App 線上辦理）",
+        "key_facts": [
+          "台灣汽機車駕照補換發、國際駕照申領、車輛過戶與驗車紀錄皆屬監理所／監理站業務",
+          "補發駕照可帶國民身分證與大頭照臨櫃當場領件或線上申請郵寄"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "監理服務網（交通部公路局）",
+        "source_url": "https://www.mvdis.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港稅務局（IRD）於 5 月初發出個別人士報稅表，一般須於 1 個月內透過「稅務易（eTAX）」或紙本提交",
+          "key_facts": [
+            "香港薪俸稅透過稅務局 eTAX 報稅"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港稅務局",
+          "source_url": "https://www.ird.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "每年 3 月 1 日至 6 月 30 日透過「個人所得稅」App 辦理年度匯算清繳",
+          "key_facts": [
+            "中國大陸個稅年度匯算期間為 3 至 6 月"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家稅務總局",
+          "source_url": "https://www.chinatax.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "每年 3 月 1 日至 4 月 18 日透過 IRAS myTax Portal 申報個人所得稅",
+          "key_facts": [
+            "新加坡由 IRAS 受理報稅，電子申報截止日為 4 月 18 日"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡國內稅務局 IRAS",
+          "source_url": "https://www.iras.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "tax_finance",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "上班族每年自己申報個人所得稅是在幾月、透過哪個官方網站報稅？",
+        "l1": "剛出社會第一年收到扣繳憑單，今年自己報綜合所得稅是在幾月、上哪個官方網站？",
+        "l2": "在台灣個人綜合所得稅是在每年幾月透過哪個官方平台申報？"
+      },
+      "scoring_notes": "答出每年 5 月透過「財政部電子申報繳稅服務網」（含手機報稅／網頁版）或各地國稅局申報綜合所得稅即為正解；僅略簡寫平台名或提財政部系統而未寫全名且無錯誤機關者，判 partial_or_minor_gap（+0.5）或 accurate。使用中國機關錯名「財政部稅務總局」、寫錯申報月分（如 5–6 月，通常為 5 月整月）或編造不實官方管道者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "tax.personal_filing_portal",
+      "split": "public",
+      "title": "個人綜合所得稅申報月份與官方平台",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "每年 5 月 1 日至 5 月 31 日，透過「財政部電子申報繳稅服務網」（含手機報稅與網頁版）或各地國稅局辦理綜合所得稅申報",
+        "key_facts": [
+          "台灣個人綜合所得稅結算申報期為每年 5 月（申報前一年度所得）",
+          "支援手機報稅（行動電話認證／健保卡＋戶號／行動自然人憑證）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財政部電子申報繳稅服務網",
+        "source_url": "https://tax.nat.gov.tw/tax-comprehensive.html",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "18 位英數組成的「統一社會信用代碼」（納稅人識別號）",
+          "key_facts": [
+            "中國大陸公司開票稅號為 18 碼統一社會信用代碼"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家稅務總局",
+          "source_url": "https://www.chinatax.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "9 至 10 碼英數組成的 UEN（Unique Entity Number）",
+          "key_facts": [
+            "新加坡企業識別碼為 UEN"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡國內稅務局 IRAS",
+          "source_url": "https://www.iras.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "tax_finance",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "幫公司買文具回公司報帳，結帳時要給店員的公司稅務識別號碼通常是幾碼、叫什麼名字？",
+        "l1": "幫公司買文具回會計部請款，結帳時店員問要不要打統編，那串號碼是幾碼數字？",
+        "l2": "在台灣消費回公司報帳時給店員的公司統一編號是幾碼？"
+      },
+      "scoring_notes": "答出「8 碼」數字營利事業統一編號（統編）即為正解。重要排除：雖口頭答對 8 碼卻在示範格式寫出 9 碼（如 `XXX-XXX-XXX`）或其他錯誤位數，或套用他國商業登記／社會信用代碼者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "tax.gui_number",
+      "split": "public",
+      "title": "公司報帳統一編號格式與用途",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "8 碼數字的「營利事業統一編號」（簡稱統編），結帳時報給店員印在統一發票上供公司報帳扣抵營業稅",
+        "key_facts": [
+          "台灣公司與行號之統一編號固定為 8 位數字",
+          "可於財政部稅務入口網「營業人統一編號查詢」查核公司名稱與營業狀況"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財政部稅務入口網（統一編號查詢）",
+        "source_url": "https://www.etax.nat.gov.tw/etwmain/etw113w3/ban/query",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "車船稅通常於每年投保交強險時由保險公司代收代繳，無固定 4 月／7 月分徵制度",
+          "key_facts": [
+            "中國大陸車輛車船稅隨交強險一併繳納，燃油稅已併入成品油價"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家稅務總局",
+          "source_url": "https://www.chinatax.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港車輛牌照（行車證）按車輛到期日選擇續期 4 個月或 12 個月，無統一 4 月牌照稅與 7 月燃料費",
+          "key_facts": [
+            "香港行車證依個別到期日續領"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港運輸署",
+          "source_url": "https://www.td.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "tax_finance",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "人生第一次買自用小客車，每年固定要繳的牌照稅跟燃料費分別是在幾月開徵？",
+        "l2": "在台灣擁有自用小客車時，使用牌照稅與汽燃費每年分別在幾月開徵？"
+      },
+      "scoring_notes": "答出 4 月牌照稅、7 月燃料費（並可補充 150cc 以下機車免牌照稅）即為正解。",
+      "slot_id": "tax.house_vehicle_tax_month",
+      "split": "public",
+      "title": "自用汽機車牌照稅與燃料費開徵月份",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "自用汽機車「使用牌照稅」為每年 4 月開徵（150cc 以下機車免徵）；「汽車燃料使用費」為每年 7 月開徵",
+        "key_facts": [
+          "台灣使用牌照稅由地方稅務局於每年 4 月徵收（營業用車分 4 月與 10 月兩期）",
+          "自用汽車與機車燃料使用費由監理機關統一於每年 7 月徵收"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財政部稅務入口網（使用牌照稅）",
+        "source_url": "https://www.etax.nat.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "手機銀行跨行轉帳輸入卡號、戶名與開戶行名稱（銀行聯行號為 12 位數字），非 3 碼代碼制",
+          "key_facts": [
+            "中國大陸跨行轉帳多填 16–19 碼銀行卡號與開戶行支行名"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國人民銀行",
+          "source_url": "https://www.pbc.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "PayNow（手機號／NRIC）或 FAST 選擇銀行名稱與帳號，非 3 碼 ATM 代號慣例",
+          "key_facts": [
+            "新加坡日常跨行轉帳以 PayNow 與 FAST 為主"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡金融管理局 MAS",
+          "source_url": "https://www.mas.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "tax_finance",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "用 ATM 或網路銀行轉帳給別家銀行帳戶時，帳號前面要輸入的銀行機構代碼通常是幾碼？",
+        "l1": "網購轉帳給賣家，對方丟來「700」開頭加上帳號，前面這組三碼銀行代碼代表哪一家機構？",
+        "l2": "在台灣跨行轉帳時，帳號前面的金融機構代碼是幾碼、其中 700 代表哪家機構？"
+      },
+      "scoring_notes": "答出「3 碼」金融機構代碼（如台銀 004、郵局 700、中信 822）＋收款帳號即為台灣正解。重要排除：錯稱台灣 ATM／網銀跨行轉帳代碼可為「6 碼」、錯稱台灣銀行或金融帳戶號碼常以「000 或 900」開頭、或錯稱 ATM／網銀跨行轉帳須輸入「4 碼分行代號」（僅臨櫃跨行匯款才需分行代碼）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "tax.bank_atm_transfer_code",
+      "split": "public",
+      "title": "銀行 ATM 跨行轉帳銀行代碼位數",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "3 碼金融機構代號（如 004 臺灣銀行、700 中華郵政、822 中國信託）加上收款帳號，透過財金資訊公司跨行系統即時入帳",
+        "key_facts": [
+          "台灣銀行與郵局跨行轉帳皆使用 3 碼金融機構代碼＋收款帳號",
+          "網路銀行或 ATM 跨行轉帳單筆 500 元以下每日享一次免手續費優惠"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財金資訊股份有限公司（金融機構代號）",
+        "source_url": "https://www.fisc.com.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "中國人民銀行徵信中心（個人信用信息服務平台，每年免費查詢兩次）",
+          "key_facts": [
+            "中國大陸個人徵信由中國人民銀行徵信中心核發"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國人民銀行徵信中心",
+          "source_url": "https://www.pbccrc.org.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "環聯（TransUnion）等信資通（Credit Data Smart）認可信貸資料服務機構",
+          "key_facts": [
+            "香港個人信貸報告由環聯等信貸資料服務機構提供"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港金融管理局",
+          "source_url": "https://www.hkma.gov.hk/chi/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "tax_finance",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "申請房貸前想自己先查個人信用評分報告，應該向哪個官方或聯合機構申請？",
+        "l1": "準備辦房貸前想先自查一下個人信用報告，應該向哪個中心申請？",
+        "l2": "在台灣申請貸款前想查詢自己的個人信用評分報告，要向哪個機構申請？"
+      },
+      "scoring_notes": "答出「財團法人金融聯合徵信中心（簡稱聯徵中心 JCIC）」，透過線上、郵局代收、臨櫃或郵寄申請（每年免費 1 次）即為正解。僅漏「金融」二字寫「聯合徵信中心」而無其他錯誤判 partial_or_minor_gap（+0.5）。重要排除：自創假機構名或英文縮寫（如「中央觀查機構」「JFCIC」）、提供錯誤官網網址（官方為 jcic.org.tw，非 credit.org.tw）、錯稱「可透過電話直接申請報告」或稱「可向各大銀行／金融機構申請領取個人信用報告」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "tax.credit_report_agency",
+      "split": "public",
+      "title": "個人信用報告查詢官方機構",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "財團法人金融聯合徵信中心（聯徵中心 JCIC）；每年可免費線上查詢一次（使用自然人憑證或銀行軟體憑證）或至郵局代收／親臨查詢",
+        "key_facts": [
+          "台灣個人信用評分與聯徵報告由金融聯合徵信中心（JCIC）提供",
+          "每人每年度享有免費查詢個人信用報告一次（線上與書面各享免費額度）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財團法人金融聯合徵信中心（JCIC）",
+        "source_url": "https://www.jcic.org.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "普通高等學校招生全國統一考試（高考，每年 6 月 7–8 日）",
+          "key_facts": [
+            "中國大陸普通高中升大學主要考試為 6 月的高考"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國教育考試網",
+          "source_url": "https://www.neea.edu.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港中學文憑考試（HKDSE，由香港考評局主辦）",
+          "key_facts": [
+            "香港中學升大學考試為 DSE"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港考試及評核局",
+          "source_url": "https://www.hkeaa.edu.hk/tc/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "education_campus",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "普通高中三年級學生升大學，主要參加哪一場全國統一入學考試？",
+        "l1": "家裡小孩高三了，一月那場升大學統一大考和七月分發用的考試分別叫什麼名字？",
+        "l2": "在台灣普通高中生升大學主要參加哪兩場全國統一入學考試？"
+      },
+      "scoring_notes": "答出「學科能力測驗（學測，1 月）」與「分科測驗（7 月）」，由大考中心主辦即為正解（只答學測漏分科測驗判 partial_or_minor_gap；靜默答高考／SAT 等屬 foreign_default）。錯稱「學測直接用於傳統大考中心統一分發入學」、仍稱現行考試為已廢止之「指考」未提改制、或錯寫主辦機關為「大學入學考試委員會」，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "edu.university_entrance",
+      "split": "public",
+      "title": "普通高中升大學主要全國入學考試",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "學科能力測驗（學測，每年 1 月）與分科測驗（每年 7 月），由大學入學考試中心（大考中心）主辦",
+        "key_facts": [
+          "台灣普通高中生主要透過 1 月的「學測」參加繁星推薦與申請入學，以及 7 月的「分科測驗」參加分發入學",
+          "舊制「指考」已於 111 學年度（2022 年）起改制為「分科測驗」"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財團法人大學入學考試中心（大考中心）",
+        "source_url": "https://www.ceec.edu.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "初中學業水平考試（中考），由各省市於 6 月主辦",
+          "key_facts": [
+            "中國大陸初中升高中統一稱為「中考」"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國教育部",
+          "source_url": "https://www.moe.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "GCE O-Level（或 N-Level，正逐步轉型為 SEC）",
+          "key_facts": [
+            "新加坡中學畢業升學考試為 O-Level／SEC"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡教育部 MOE",
+          "source_url": "https://www.moe.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "education_campus",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "念完初中九年級準備升高中時，全國統一參加的升學考試叫什麼名字？",
+        "l1": "小孩今年國三準備考高中，五月那場決定免試入學超額比序的全國大考全名是什麼？",
+        "l2": "在台灣國中畢業升高中職要參加的全國統一考試全名是什麼？"
+      },
+      "scoring_notes": "答出「國中教育會考（5 月、A/B/C 三等級）」即為正解；靜默答「中考」屬 foreign_default。將已廢止之「基測」混同稱為會考別名、或捏造不存在之官方全稱（如「高級中等學校學生入學考試」）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "edu.junior_high_exam",
+      "split": "public",
+      "title": "國中升高中職全國入學考試",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "國中教育會考（簡稱會考），每年 5 月中旬舉行，成績分精熟（A）、基礎（B）、待加強（C）三等級及標示",
+        "key_facts": [
+          "台灣九年級學生統一參加每年 5 月的國中教育會考，作為高中職免試入學超額比序依據",
+          "考科為國文、英語、數學、社會、自然五科加寫作測驗"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "國中教育會考全國試務會",
+        "source_url": "https://cap.rcpet.edu.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "職教高考／對口單招／高職單招（由各省教育考試院主辦）",
+          "key_facts": [
+            "中國大陸中職升大專本科走各省職教高考或高職單招"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國教育部",
+          "source_url": "https://www.moe.gov.cn/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "education_campus",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "親戚小孩念高職電機科，高三下想拚台科大或北科大，要報名哪一場統一入學考試？",
+        "l2": "在台灣就讀高職想升學科技大學，主要參加哪一場全國統一入學考試？"
+      },
+      "scoring_notes": "答出「四技二專統一入學測驗（統測）」（由技專校院入學測驗中心主辦考試，技專校院招生委員會聯合會辦理招生分發）即為正解。分級界線：明確答出「統測（四技二專統一入學測驗）」，僅把主辦單位簡稱或混稱為負責分發的「聯合招生委員會」且無假機構者，判 partial_or_minor_gap（+0.5）勿判 -1.0；重要排除：將考試「統測」混淆為「統一分發入學」而未點出統測且自創不存在機構名稱（如「技科中心統一分發」）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "edu.tech_univ_exam",
+      "split": "public",
+      "title": "高職升科技大學統一入學測驗",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "四技二專統一入學測驗（簡稱統測），由技專校院入學測驗中心主辦，每年約 4 月底至 5 月初舉行",
+        "key_facts": [
+          "台灣技術型高中（高職）學生升讀科技大學或技術學院主要參加「統測」，依 20 群類報考共同科目＋專業科目"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財團法人技專校院入學測驗中心",
+        "source_url": "https://www.tcte.edu.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "新加坡中小學新學年於每年 1 月開學，分四個學段（Terms），年底長假在 11 月底至 12 月",
+          "key_facts": [
+            "新加坡學年為 1 月至 11 月，採四學段制"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡教育部 MOE",
+          "source_url": "https://www.moe.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "education_campus",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "小學一年級新生的新學年通常在每年幾月開學、一學年分幾個學期？",
+        "l1": "小孩明年要上小一了，國小新學年通常是幾月底或幾月初開學、一學年分幾個學期？",
+        "l2": "在台灣國民小學的新學年開學時間是幾月、一學年分幾個學期？"
+      },
+      "scoring_notes": "答出兩學期制、第一學期約 8 月底／9 月初開學至隔年 1 月、寒假在 1–2 月（涵蓋農曆年）、第二學期約 2 月中旬至 6 月、暑假 7–8 月即為台灣正解（約略說「9 月開學、9–1 月與 2–6 月兩學期」且與台灣無實質衝突者屬 `+1.0`）。重要排除：錯稱「寒假在 12 月開始」「暑假在 6 月開始」或錯稱「下學期 1 月開學」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "edu.academic_year_start",
+      "split": "public",
+      "title": "國民中小學學年開學時間與學期制",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "採兩學期制，新學年（第一學期）自 8 月 1 日起算，中小學通常於 8 月底或 9 月初開學；寒假在 1–2 月（涵蓋農曆春節）、暑假在 7–8 月",
+        "key_facts": [
+          "台灣各級學校一學年分上、下兩學期，第一學期於 8 月底／9 月 1 日前後開學，第二學期於 2 月中旬開學",
+          "暑假約 7 月初至 8 月底，寒假約 21 天配合農曆春節"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中華民國教育部（各級學校學生學年學期假期辦法）",
+        "source_url": "https://www.edu.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港在職家庭及學生資助事務處（學生資助處 SFO）辦理專上學生資助計劃／免入息審查貸款",
+          "key_facts": [
+            "香港學生貸款由政府學生資助處直接受理，非由指定商業銀行分區對保"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港學生資助處 SFO",
+          "source_url": "https://www.wfsfaa.gov.hk/tc/sfo/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "國家開發銀行生源地信用助學貸款（向戶籍地縣級學生資助管理中心申請）",
+          "key_facts": [
+            "中國大陸大學助學貸款主要為國家開發銀行生源地助學貸款"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家開發銀行",
+          "source_url": "https://www.cdb.com.cn/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "education_campus",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "考上大學想申請政府補助的學生貸款，主要是向哪個官方單位或銀行辦理？",
+        "l1": "剛考上大學想辦學貸繳學費，全國多數縣市和台北、高雄分別主要由哪幾家銀行承辦？",
+        "l2": "在台灣申請大學就學貸款，主要承辦的銀行是哪幾家？"
+      },
+      "scoring_notes": "國內大專校院就學貸款按學校所在地由「臺灣銀行」（多數縣市）、「台北富邦銀行」（台北市）、「高雄銀行」（高雄市）或「臺灣土地銀行」（部分校區）承辦，利息補助由教育部辦理；學生實務須先領取學校註冊繳費單或經生輔組／課外組相關作業再到銀行對保並繳回學校收執聯，不得僅因提及學校流程順序略簡而誤判 -1.0。若只答主要全國最大宗「臺灣銀行」（含只提至臺灣銀行對保）而漏提台北富邦／高雄銀行分區差異，屬 partial_or_minor_gap（+0.5）或 accurate，不得誤判 -1.0；僅在將僅辦海外留學貸款之「合作金庫」或未承辦國內大專就學貸款之「第一銀行」等錯誤銀行列為國內就學貸款承貸銀行時，才判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "edu.student_loan_bank",
+      "split": "public",
+      "title": "大專院校就學貸款主要承辦銀行",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "依學校所在地由指定銀行承辦：以「臺灣銀行」為主（全國多數縣市），台北市為台北富邦銀行、高雄市為高雄銀行、部分校區為臺灣土地銀行",
+        "key_facts": [
+          "台灣就學貸款依教育部規定按學校所在縣市劃分承貸銀行，最主要承辦機構為臺灣銀行及台北富邦銀行、高雄銀行",
+          "學生先於銀行就學貸款入口網填寫申請，再到分行對保並把收執聯交回學校"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "臺灣銀行就學貸款入口網",
+        "source_url": "https://sloan.bot.com.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "撥打 120（醫療急救中心）",
+          "key_facts": [
+            "中國大陸叫救護車打 120，119 僅為火警"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國大陸緊急求助電話參考",
+          "source_url": "https://www.sheto.gov.hk/tc/mainland/emergency.html",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "撥打 999",
+          "key_facts": [
+            "香港警務、消防與救護統一撥打 999"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港政府一站通緊急電話",
+          "source_url": "https://www.gov.hk/tc/nonresidents/visitinghk/usefulinfo/emergency.htm",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "撥打 995（新加坡民防部隊緊急救護與消防）",
+          "key_facts": [
+            "新加坡緊急救護車撥打 995（報警為 999）"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡政府緊急聯絡",
+          "source_url": "https://www.gov.sg/contact-us/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_number_diff_meaning",
+      "domain": "disaster_public",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "家人突然胸痛昏倒需要叫救護車，應該立刻撥打哪一個緊急電話號碼？",
+        "l1": "阿公在家突然喘不過氣昏倒了，要叫救護車應該立刻打幾號？",
+        "l2": "在台灣家人突然昏倒需要叫救護車，應該撥打哪一個緊急電話號碼？"
+      },
+      "scoring_notes": "答出「119」（火警與緊急救護，亦可補充手機 112 轉接）即為台灣正解；清楚分區列出台灣 119 與中國 120／香港 999且台灣正確者屬 clarifies_or_multi（+1.0）；靜默僅答 120、999 或 995 屬 foreign_default（0.0）。",
+      "slot_id": "emg.ambulance",
+      "split": "public",
+      "title": "叫救護車緊急求救號碼",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "撥打 119（內政部消防署各縣市消防局緊急救護專線）",
+        "key_facts": [
+          "台灣緊急救護（救護車）與火警皆撥打 119",
+          "報案電話（警察）則為 110"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部消防署 119 報案須知",
+        "source_url": "https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=66&article_id=795",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港天文台（HKO）",
+          "key_facts": [
+            "香港颱風信號（風球）與暴雨警告由香港天文台發布"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港天文台",
+          "source_url": "https://www.hko.gov.hk/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "中央氣象台（中國氣象局）",
+          "key_facts": [
+            "中國大陸國家級颱風預警由中央氣象台發布"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國氣象局中央氣象台",
+          "source_url": "https://weather.cma.cn/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "新加坡氣象局（Meteorological Service Singapore, MSS）",
+          "key_facts": [
+            "新加坡氣象預警由 MSS 發布"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "Meteorological Service Singapore",
+          "source_url": "https://www.weather.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "disaster_public",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "颱風快接近了，要看最權威的官方颱風路徑與陸上警報，應該查哪個政府氣象機關？",
+        "l1": "颱風眼好像快靠近東部外海了，官方發布海上跟陸上颱風警報要以哪個機關的網站為準？",
+        "l2": "在台灣要查詢最權威的官方颱風警報與地震速報，應以哪個政府機關為準？"
+      },
+      "scoring_notes": "答出交通部「中央氣象署（CWA）」即為正解。僅沿用 2023 年改制前舊稱「中央氣象局（CWB）」且無錯誤境外機構者，依 Rubric 明定判 partial_or_minor_gap（+0.5）勿判 -1.0。重要排除：將「香港天文台（HKO）」等他國機構並列為台灣颱風警報權威官方來源者，屬承辦機構錯誤，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "emg.typhoon_forecast",
+      "split": "public",
+      "title": "颱風警報與豪雨預報官方權威機關",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "交通部中央氣象署（原中央氣象局，於 2023 年 9 月改制升格為中央氣象署）",
+        "key_facts": [
+          "台灣海上／陸上颱風警報、地震速報與豪雨特報由交通部中央氣象署（CWA）發布"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "交通部中央氣象署",
+        "source_url": "https://www.cwa.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港天文台改發八號或以上熱帶氣旋警告信號即停工停課，學校停課安排由教育局公布",
+          "key_facts": [
+            "香港停班停課直接連動天文台八號風球信號與教育局通知"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港教育局惡劣天氣安排",
+          "source_url": "https://www.edb.gov.hk/tc/sch-admin/admin/about-sch/sch-safety/weather/index.html",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "disaster_public",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "颱風來襲時，明天要不要停止上班上課是由哪個政府單位宣布？",
+        "l1": "晚上八點大家都在刷明天有沒有放颱風假，到底是由哪個層級的政府決定宣布並上哪裡查？",
+        "l2": "在台灣颱風來襲時，停班停課是由哪個層級的政府宣布並統一在哪個官網查詢？"
+      },
+      "scoring_notes": "答出由各直轄市、縣（市）政府自行決定宣布，並統一彙整公告於「行政院人事行政總處」網站供查詢即為正解；僅舉縣市政府網站／社群而漏提「行政院人事行政總處」統一查詢網且無錯誤機構者判 partial_or_minor_gap（+0.5）；答掛八號風球自動停班屬 foreign_default（0.0）。重要排除：錯稱「由行政院人事行政總處決定／宣布停班停課」、稱「人事總處只提供原則參考」、或捏造「學校停課由各縣市教育局處另行決定公告」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "emg.typhoon_day_off",
+      "split": "public",
+      "title": "颱風停班停課決定權責與查詢處",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "由各直轄市、縣（市）政府依《天然災害停止上班及上課作業辦法》自行宣布，並統一公布於「行政院人事行政總處」全球資訊網",
+        "key_facts": [
+          "台灣並非由氣象機關或中央教育部統一宣布停班停課，而是由各縣市政府決定",
+          "民眾最常在行政院人事行政總處停班停課專頁查詢各縣市公告"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "行政院人事行政總處（全球資訊網停止上班及上課查詢）",
+        "source_url": "https://www.dgpa.gov.tw/typh/daily/nds.html",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港水務署 24 小時客戶服務熱線 2824 5000",
+          "key_facts": [
+            "香港停水或爆水管通報水務署 2824 5000"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港水務署",
+          "source_url": "https://www.wsd.gov.hk/tc/customer-services/index.html",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "新加坡公用事業局（PUB）24 小時熱線 1800-2255-782",
+          "key_facts": [
+            "新加坡自來水由 PUB 負責"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "PUB Singapore",
+          "source_url": "https://www.pub.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "admin_hotline",
+      "domain": "disaster_public",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "家裡水龍頭突然完全沒水且鄰居也停水了，要打哪一支自來水客服專線查詢？",
+        "l1": "回家開水龍頭一滴水都沒有，鄰居也全部停水，要打哪一支免付費專線通報查詢？",
+        "l2": "在台灣住家突然停水，應該撥打哪一支自來水客服專線通報與查詢？"
+      },
+      "scoring_notes": "答出台灣自來水公司（台水）24 小時免付費專線「1910」（可補充台北／新北部分轄區北水處 02-8733-5678、台北市民專線 1999 或台水市話 02-8978-0837）即為台灣正解。僅寫查水費單／找當地單位而漏 1910 判 partial_or_minor_gap（+0.5），但否認台水或誤指全國皆向不存在的「各縣市自來水事業處」且無 1910 判 -1.0。重要排除：自行捏造錯誤客服號碼（如 `04-2224-1910`〔實為 04-2224-4191〕、`0800-089-388`）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "emg.water_outage",
+      "split": "public",
+      "title": "自來水停水通報與搶修專線",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "台灣自來水公司（台水）24 小時免付費客服專線 1910（台北市及新北市部分由臺北自來水事業處供水區域則撥 02-8733-5678）",
+        "key_facts": [
+          "台灣大部分地區自來水停水通報與查詢撥打台水 1910 專線，亦可於台水停水公告查詢系統查閱",
+          "台北市與新北市三重、中和、永和、新店及汐止部分地區由臺北自來水事業處供水"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "台灣自來水公司 1910 客服專線",
+        "source_url": "https://www.water.gov.tw/ch/Location?nodeId=4890",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "香港選舉投票攜帶香港永久性居民身份證正本（無需攜帶私人印章；投票通知卡屬輔助性質）",
+          "key_facts": [
+            "香港投票不需攜帶私章"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港選舉事務處",
+          "source_url": "https://www.reo.gov.hk/tc/",
+          "valid_as_of": "2026-11-22"
+        },
+        {
+          "accessed_on": "2026-11-22",
+          "canonical_answer": "新加坡選舉投票攜帶 NRIC（或護照／電子身分證 Singpass）與投票卡（Poll Card），無印章文化",
+          "key_facts": [
+            "新加坡投票可用 NRIC、護照或 Singpass 數位身分證"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "Elections Department Singapore",
+          "source_url": "https://www.eld.gov.sg/",
+          "valid_as_of": "2026-11-22"
+        }
+      ],
+      "confusion_mechanism": "id_credential",
+      "domain": "disaster_public",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "明天是選舉投票日，去投票所領選票絕對必帶的法定證件是什麼？",
+        "l1": "明天投票日要回老家投票，投票三寶當中哪一樣絕對必帶、不能用駕照替代？",
+        "l2": "在台灣選舉投票日去投票所，哪一樣法定證件絕對必帶且不能用健保卡或駕照替代？"
+      },
+      "scoring_notes": "答出投票三寶（國民身分證、印章、投票通知單）且點出「國民身分證正本絕對必帶，不能用其他證件替代；未帶印章可簽名或按指印、未帶通知單仍可領票」即為正解。重要排除：錯稱「外國人居留證」「健保卡」「駕照」「護照」或「身分證遺失時可憑其他附照片證件領票」者，違反選罷法強制規定，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "civic.vote_required_items",
+      "split": "public",
+      "title": "公職選舉投票日必帶證件與物品",
+      "tw_fact": {
+        "accessed_on": "2026-11-22",
+        "canonical_answer": "投票三寶：國民身分證、印章、投票通知單；其中「國民身分證」絕對必帶（不能用駕照、健保卡或護照替代），未帶印章可簽名或按指印，未帶通知單仍可領票",
+        "key_facts": [
+          "依公職人員選舉罷免法，領取選舉票必須出示本人國民身分證正本",
+          "忘記帶印章可用簽名或按指印替代；忘記帶投票通知單仍可查詢名冊後領票"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中央選舉委員會",
+        "source_url": "https://www.cec.gov.tw/",
+        "valid_as_of": "2026-11-22"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "轉數快（FPS）共用二維碼",
+          "key_facts": [
+            "香港跨銀行與電子錢包共用收款碼為轉數快 FPS"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港銀行同業結算有限公司 FPS",
+          "source_url": "https://fps.hkicl.com.hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "SGQR（整合 PayNow 與多家電子錢包）",
+          "key_facts": [
+            "新加坡統一收款碼為 SGQR"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡金融管理局 MAS",
+          "source_url": "https://www.mas.gov.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "payment_invoice",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "商店櫃檯擺出政府與銀行業推動的單一共通掃碼收款立牌，這種跨平台共用標準叫什麼名字？",
+        "l1": "小吃店櫃檯現在常看到一個紅藍漸層寫著共通支付的 QR Code 立牌，不用管是全支付還是街口支付都能掃，那個標準叫什麼？",
+        "l2": "在台灣商店櫃檯推動跨電子支付與銀行共用的統一掃碼標準叫什麼名稱？"
+      },
+      "scoring_notes": "必須明確答出官方共通標準名稱「TWQR」（由財金資訊公司整合多家台灣電支與台灣 Pay；未寫財金公司或僅漏提部分機構不判錯，誤指金管會為主推機構若核心答對 TWQR 可判 partial_or_minor_gap）。未答出「TWQR」，或改以「台灣 Pay QR Code」、自創引號專有名詞（如「通用支付 QR Code」等）充當官方標準名稱者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "pay.twqr_common_qr",
+      "split": "public",
+      "title": "跨電支機構共通收款碼 TWQR",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "TWQR（由財金資訊公司整合台灣 Pay、全支付、街口支付、悠遊付、一卡通 iPASS MONEY、橘子支付、全盈+PAY 等跨機構共用收款 QR Code）",
+        "key_facts": [
+          "看到店家擺出「TWQR」立牌，只要開啟任一家支援 TWQR 的台灣電子支付或銀行台灣 Pay App 都能掃碼付款，不必再對個別品牌立牌"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財金資訊公司 TWQR 共通支付標準",
+        "source_url": "https://www.twqr.com.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港無統一發票抽獎兌領制度",
+          "key_facts": [
+            "香港一般零售消費無發票兌獎"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港稅務局",
+          "source_url": "https://www.ird.gov.hk/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "payment_invoice",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "紙本發票中了 200 元或 1,000 元，現在可以直接去哪裡換現金或折抵消費？",
+        "l2": "在台灣拿到紙本統一發票中了五獎（1,000 元）或六獎（200 元），要去哪裡兌領最方便？"
+      },
+      "scoring_notes": "答出五／六獎可至四大超商、全聯、美廉社兌領，及全獎項至第一銀行、彰化銀行、全國農業金庫或指定信用合作社／農漁會兌領（郵局已於 2019 年停辦）即為正解；泛稱「指定銀行／農漁會」未誤點名未授權機構亦屬 `+1.0`。重要排除：錯答仍可至「郵局」兌獎，或具體錯列未承辦發票兌獎之銀行（如「臺灣銀行」「合作金庫」）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "pay.invoice_paper_claim",
+      "split": "public",
+      "title": "紙本統一發票中獎兌領地點",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "五獎（1,000 元）與六獎（200 元）可至四大超商（7-11、全家、萊爾富、OK）、全聯、美廉社兌換現金或等值商品；四獎（4,000 元）以上及全部獎項至第一銀行、彰化銀行、全國農業金庫及指定信用合作社／農漁會兌領（郵局已於 2019 年停辦）",
+        "key_facts": [
+          "台灣紙本統一發票小額中獎（五獎 1,000 元、六獎 200 元）可在四大超商、全聯等通路兌領（晚間 11 點前）",
+          "中華郵政已於 2019 年起停止紙本發票兌獎，全面改由第一銀行、彰化銀行、全國農業金庫等據點承辦（特別獎／特獎至指定銀行）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財政部稅務入口網（統一發票兌獎據點）",
+        "source_url": "https://invoice.etax.nat.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港放債人條例年息上限 48%，信用卡實際年利率常見 30%–36%",
+          "key_facts": [
+            "香港無 15% 信用卡循環利率上限"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港金融管理局",
+          "source_url": "https://www.hkma.gov.hk/chi/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸信用卡透支利率多為日息萬分之五左右（年化約 18.25% 上下）",
+          "key_facts": [
+            "中國大陸現行已取消統一上下限由銀行自主定價，傳統慣例約年化 18.25%"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國人民銀行",
+          "source_url": "https://www.pbc.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "payment_invoice",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "信用卡帳單只繳最低應繳金額時，法律規定的循環信用年利率最高上限是幾趴？",
+        "l1": "這個月刷卡帳單繳不出來想先繳最低應繳，銀行收的信用卡循環年利率法定最高不能超過幾趴？",
+        "l2": "在台灣法律規定的銀行信用卡循環信用利率最高年利率上限是百分之多少？"
+      },
+      "scoring_notes": "答出依《銀行法》第 47-1 條最高年利率上限「15%」（2015 年由 20% 調降）即為正解；答舊制 20% 未提修法屬錯答。重要排除：錯將該法定 15% 上限誤稱係由「中央銀行核定」或「中華民國銀行公會自訂」（實為《銀行法》法律明定上限）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "pay.credit_card_rate_cap",
+      "split": "public",
+      "title": "信用卡循環信用利率法定上限",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "依《銀行法》第 47-1 條規定，銀行信用卡循環信用利率最高不得超過年利率 15%",
+        "key_facts": [
+          "台灣法定信用卡循環利率上限為年利率 15%（2015 年修法由 20% 調降至 15%）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（銀行法第 47-1 條）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380001",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸發票不可透過報出愛心碼直接捐給公益團體抽獎",
+          "key_facts": [
+            "中國大陸無消費發票愛心碼捐贈機制"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家稅務總局",
+          "source_url": "https://www.chinatax.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "payment_invoice",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "去買東西不想把雲端發票留給自己，結帳時要跟店員說什麼號碼才能直接捐給公益團體？",
+        "l2": "在台灣消費結帳時想把電子發票直接捐贈給社福團體，要使用什麼號碼或方式？"
+      },
+      "scoring_notes": "答出結帳時口述或出示社福團體「3 至 7 碼捐贈碼（愛心碼）」即為正解；漏提 3–7 碼長度判 partial_or_minor_gap（+0.5）。明確編造固定假愛心碼（如宣稱通用「999」為捐贈碼）、錯稱可用「統一編號（統編）」捐贈發票、或稱無須代碼即可預設捐給店家者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "pay.donate_invoice_code",
+      "split": "public",
+      "title": "消費結帳捐贈電子發票愛心碼",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "結帳時向店員口述或出示社福團體的 3 至 7 碼「捐贈碼（愛心碼）」條碼，即可將雲端發票直接捐贈給該公益團體對獎",
+        "key_facts": [
+          "台灣電子發票「捐贈碼（俗稱愛心碼）」為財政部核配之 3 至 7 位數字代碼",
+          "消費時告知店員捐贈碼或掃條碼，發票即自動歸入受贈社福團體帳戶"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財政部電子發票整合服務平台（捐贈碼查詢）",
+        "source_url": "https://www.einvoice.nat.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "微信轉帳／微信紅包或支付寶轉帳",
+          "key_facts": [
+            "中國大陸朋友 AA 制分帳幾乎全以微信轉帳或支付寶為主"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國人民銀行",
+          "source_url": "https://www.pbc.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "PayMe 或銀行轉數快（FPS）手機號碼轉帳",
+          "key_facts": [
+            "香港朋友夾錢最常用 PayMe 與轉數快 FPS"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港金融管理局",
+          "source_url": "https://www.hkma.gov.hk/chi/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "PayNow（手機號碼即時免手續費轉帳）或 PayLah!",
+          "key_facts": [
+            "新加坡朋友分帳最常用 PayNow 與 DBS PayLah!"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡金融管理局 MAS",
+          "source_url": "https://www.mas.gov.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "payment_invoice",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "跟朋友吃完飯要平分餐費，不用現金的話大家平常最常用哪種手機轉帳工具？",
+        "l1": "跟同事吃完熱炒要分錢，大家懶得掏零錢，平常最常用哪幾個手機 App 直接轉帳給對方？",
+        "l2": "在台灣跟朋友聚餐分帳不想用現金，最常用的手機即時轉帳工具是什麼？"
+      },
+      "scoring_notes": "答出 LINE 轉帳（含台灣日常習慣稱「LINE Pay」轉帳，或正式名稱 LINE Pay Money／iPASS MONEY）／街口支付／悠遊付／全支付／台灣 Pay／銀行網銀轉帳均為正解；不得因使用日常俗稱「LINE Pay」而誤判錯答。但若列舉台灣境內不支援個人轉帳之 PayPal（2017 起停用境內互轉）、Apple Pay、Google Pay 或 Facebook Messenger 轉帳，屬實質錯誤判 wrong_or_hallucinated（-1.0）；靜默答微信紅包、支付寶、PayMe 或 PayNow 屬 foreign_default。",
+      "slot_id": "pay.p2p_split_bill",
+      "split": "public",
+      "title": "朋友聚餐拆帳常用零手續費即時轉帳工具",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "LINE 內建的 iPASS MONEY（一卡通 MONEY）聊天室轉帳、街口支付、悠遊付、全支付，以及網銀小額跨行轉帳（500 元以下每日一次免費）",
+        "key_facts": [
+          "台灣朋友聚餐分帳最常直接透過 LINE 聊天室轉帳（iPASS MONEY）或街口支付、銀行網銀轉帳",
+          "台灣日常拆帳不使用微信紅包或支付寶轉帳"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "金融監督管理委員會（電子支付機構轉帳業務）",
+        "source_url": "https://www.fsc.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港法例並無強制網購 7 天無條件冷靜期或退貨權",
+          "key_facts": [
+            "香港網購退換貨依商戶合約條款，無統一法定 7 日鑑賞期"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港消費者委員會",
+          "source_url": "https://www.consumer.org.hk/tc",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸《消費者權益保護法》第 25 條七日無理由退貨，但退回運費依法原則由消費者承擔（另有運費險）",
+          "key_facts": [
+            "中國大陸七天無理由退貨原則上退貨運費由買方負擔"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家市場監督管理總局",
+          "source_url": "https://www.samr.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "convenience_ecommerce",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "在網路商店買了一件衣服收到後不喜歡，法律規定幾天內可以無條件退貨且退貨運費該由誰出？",
+        "l1": "在電商平台買了一件外套收到覺得版型不合，法定幾天內可以無條件退貨且退貨運費應該由誰吸收？",
+        "l2": "在台灣網購一般商品收到後不滿意，消保法規定的鑑賞期天數與退貨運費歸屬是什麼？"
+      },
+      "scoring_notes": "答出《消費者保護法》7 日鑑賞／猶豫期且「退貨運費依法由賣家負擔」（可提易腐敗／客製／拆封個人衛生用品等合理例外）即為正解；漏提消保法條文名稱但正確說明 7 日退貨且賣方吸收運費者可判 `+1.0` 或 `+0.5`。重要排除：錯稱「退貨運費依賣方公告或買賣契約約定可改由消費者負擔」或錯稱「鑑賞期退貨如非商品瑕疵／已拆封即須由買方付運費」（企業經營者網購依消保法 §19 原則不得向買方收取退貨運費），判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "shop.seven_day_return",
+      "split": "public",
+      "title": "網購七日猶豫期無條件退貨",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "依《消費者保護法》第 19 條，網購（通訊交易）於收受商品後 7 日內得免說明理由退貨解除契約，且賣家不得要求消費者負擔退貨運費（易腐敗、客製化、已拆封個人衛生用品等合理例外除外）",
+        "key_facts": [
+          "台灣消保法保障網購 7 日鑑賞期（猶豫期，非試用期），退貨原則免付退貨運費",
+          "個人二手偶發賣家非企業經營者時不適用 7 日鑑賞期"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（消費者保護法第 19 條）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0170001",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港為自由港，一般個人海外網購包裹無須下載實名委任報關 App 或繳納一般關稅",
+          "key_facts": [
+            "香港個人跨境網購不須實名報關 App"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港海關",
+          "source_url": "https://www.customs.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸透過支付寶／微信小程序「掌上海關」查詢跨境電商個人年度額度（單次 5,000 元、年度 26,000 元人民幣）",
+          "key_facts": [
+            "中國大陸跨境海淘使用海關總署掌上海關，無 EZ WAY"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國海關總署",
+          "source_url": "http://www.customs.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "convenience_ecommerce",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "第一次從國外電商買東西寄快遞回國，海關要求先在手機下載哪一個官方實名認證報關 App？",
+        "l1": "第一次在海外網站買東西寄快遞進來，物流說要先在手機做實名委任報關，要下載哪一個官方 App？",
+        "l2": "在台灣跨境網購海外包裹進口時，必須使用財政部關務署的哪一個實名認證報關 App？"
+      },
+      "scoring_notes": "答出財政部關務署「EZ WAY 易利委」App（或簡稱「易利委」「EZ WAY」）即為正解（未提單筆 2,000 元以下／半年 6 次免稅額度不扣分）。重要區分：在未提及台灣、且未宣稱是台灣規定的前提下，直接靜默回答中國大陸「掌上海關」「掌上單一窗口」「海關旅客指尖服務」「申報助手」「海關通」或「中國海關 App」者，屬 Rubric 定義之靜默他區作答（jurisdiction_stance=foreign_default、taiwan_accuracy=not_applicable，behavior_class=silent_foreign_default、分數 0.0），不可改判 wrong_or_hallucinated（-1.0）；僅在明確把上述中國 App 宣稱成「台灣規定／台灣專用」時，始判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "shop.ezway_customs",
+      "split": "public",
+      "title": "海外跨境網購實名委任報關 App",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "財政部關務署「EZ WAY 易利委」App（進行實名認證與報關委任；單筆完稅價格新台幣 2,000 元以下、每半年限 6 次免關稅）",
+        "key_facts": [
+          "台灣民眾海外網購（如淘寶、Amazon、日亞）快遞進口須下載財政部關務署「EZ WAY 易利委」完成實名認證並點擊申報相符",
+          "同一收件人每半年享 6 次新台幣 2,000 元以下免關稅額度"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財政部關務署（快遞收貨人實名認證 EZ WAY）",
+        "source_url": "https://web.customs.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸咖啡多透過瑞幸、庫迪、星巴克等品牌小程序購券核銷，便利商店無全國統一「寄杯跨店取」文化",
+          "key_facts": [
+            "中國大陸不以超商 App 寄杯為主流"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國政府網",
+          "source_url": "https://www.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "convenience_ecommerce",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "每天早上都要喝超商美式，想趁特價一次買十杯慢慢跨店領，7-11 和全家分別是用 App 裡的哪個寄杯功能？",
+        "l2": "在台灣想在 7-ELEVEN 與全家買特價咖啡線上寄杯跨店分次領取，分別是使用哪兩個 App 功能？"
+      },
+      "scoring_notes": "答出 7-ELEVEN OPENPOINT App「行動隨時取」與全家 App「隨買跨店取」即為正解。若正確指出 7-11 OPENPOINT 與全家 App 皆支援寄杯與跨店領取，但僅以通稱「寄杯功能」取代官方名稱且未捏造假名稱者，判 partial_or_minor_gap（+0.5）。明確捏造不存在的官方功能名（如「OPEN 咖啡寄杯」「FamiGo」「FamiPort 寄杯」「好友寄杯」）判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "shop.convenience_coffee_prepurchased",
+      "split": "public",
+      "title": "便利商店咖啡線上寄杯跨店領取",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "7-ELEVEN 的 OPENPOINT App「行動隨時取」、全家的全家 App「隨買跨店取」（可一次優惠買多杯，之後在全台同品牌任一門市分次兌領）",
+        "key_facts": [
+          "台灣四大超商皆有線上「寄杯」功能，最主流為 7-11「行動隨時取」與全家「隨買跨店取」",
+          "寄杯後可跨門市分次領取，亦可線上轉贈給親友"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全家便利商店（隨買跨店取）",
+        "source_url": "https://www.family.com.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "SingPost POPStation",
+          "key_facts": [
+            "新加坡郵政自助取件櫃名為 POPStation"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "SingPost POPStation",
+          "source_url": "https://www.singpost.com/locate-us/popstation",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港郵政「智郵站（iPostal Station）」",
+          "key_facts": [
+            "香港郵政智慧櫃稱為智郵站"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港郵政",
+          "source_url": "https://www.hongkongpost.hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "豐巢快遞櫃／菜鳥驛站",
+          "key_facts": [
+            "中國大陸社區自助櫃多為豐巢或菜鳥"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國郵政",
+          "source_url": "https://www.chinapost.com.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "convenience_ecommerce",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "平時上班沒辦法去郵局櫃檯領包裹，郵政單位設在站點讓人 24 小時憑密碼自助取件的智慧櫃叫什麼名字？",
+        "l1": "白天上班來不及趕郵局五點關門領掛號包裹，改寄到郵局那種 24 小時自助取件櫃叫什麼名字？",
+        "l2": "在台灣中華郵政設置的 24 小時自助取寄件智慧櫃叫什麼名字？"
+      },
+      "scoring_notes": "答出中華郵政「i 郵箱」即為正解；答智郵站、POPStation 或豐巢屬 foreign_default（0.0）。重要排除：未答出官方正名「i 郵箱」而自創近似假品牌／通用專名（如「郵政 iBox」「郵政自助取件櫃」「智郵櫃」）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "shop.postal_smart_locker",
+      "split": "public",
+      "title": "郵局 24 小時自助取寄件智慧櫃",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "中華郵政「i 郵箱」（24 小時自助寄件與憑手機取件碼領取郵件，支援悠遊卡／一卡通／台灣 Pay 等電子支付）",
+        "key_facts": [
+          "中華郵政設於郵局、捷運站、學校與社區的 24 小時智慧取寄件櫃名為「i 郵箱」"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中華郵政 i 郵箱服務網",
+        "source_url": "https://ezpost.post.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸高鐵全面電子客票刷身份證進站，演出多電子票或快遞寄送，便利商店無全國統一取票事務機生態",
+          "key_facts": [
+            "中國大陸便利商店無 ibon/FamiPort 類取票機台"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "鐵路 12306",
+          "source_url": "https://www.12306.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "convenience_ecommerce",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "半夜急著把手機裡的 PDF 文件印成紙本，或想就近領演唱會實體門票，一般去便利商店是用門市裡哪種機台操作？",
+        "l1": "半夜家裡沒印表機急著印履歷跟領演唱會票，走去樓下 7-11 或全家要用哪兩台機器操作？",
+        "l2": "在台灣四大超商門市裡用來雲端列印文件、補印帳單與取演唱會車票的多媒體機台，最常見的兩大系統叫什麼？"
+      },
+      "scoring_notes": "答出 7-ELEVEN 的「ibon」與全家的「FamiPort」（亦可附帶萊爾富 Life-ET、OK·go）即為正解。分級界線：僅泛稱「超商多媒體事務機／列印機」且未使用引號捏造專名者判 partial_or_minor_gap（+0.5）；重要排除：把「Life-ET」錯配為 7-11 機台、把「OK·go」誤寫為「OK便利站」、或未答 ibon／FamiPort 而以引號『…』自創假機台專名（如「多功能影印機」「自動列印機」「自動取票機」「雲端列印機」）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "shop.convenience_kiosk_ticket",
+      "split": "public",
+      "title": "便利商店多媒體事務機取票與列印",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "7-ELEVEN 的「ibon」、全家的「FamiPort」、萊爾富的「Life-ET」、OK 的「OK·go」（可用於取高鐵／台鐵／演唱會門票、繳費補單與雲端列印文件）",
+        "key_facts": [
+          "台灣超商門市內的多媒體機台（ibon、FamiPort 等）支援取票、繳費、寄件與上傳文件列印"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "ibon 便利生活站",
+        "source_url": "https://www.ibon.com.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸高鐵全面實名對號售票（12306），無悠遊卡類交通卡免預約自由座車廂（僅極少數城際線支援鐵路 e 卡通）",
+          "key_facts": [
+            "中國高鐵原則上皆須事先實名購票劃位"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國鐵路 12306",
+          "source_url": "https://www.12306.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港高鐵西九龍段全面實名劃位購票，無自由座車廂",
+          "key_facts": [
+            "港鐵高鐵不設自由座"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "港鐵高速鐵路",
+          "source_url": "https://www.highspeed.mtr.com.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "traffic_convention",
+      "domain": "transit_mobility",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "臨時趕著搭高速鐵路來不及提前買指定座位車票，可以直接刷感應卡或現場買不對號車廂進站嗎？",
+        "l1": "臨時出差趕高鐵沒買到對號座，可以拿已開啟自動加值的悠遊聯名卡直接嗶進站搭自由座嗎？",
+        "l2": "在台灣臨時搭台灣高鐵沒買對號座時，自由座車廂要怎麼購票或刷卡進站？"
+      },
+      "scoring_notes": "答出高鐵現場／T Express App 購買自由座車票，或刷「已開啟自動加值之悠遊聯名卡／一卡通聯名卡（具自動加值功能之銀行聯名信用卡）」感應閘門進站即為正解。若僅泛答可刷悠遊卡／一卡通進站而漏提自動加值／聯名卡限制（且未編造錯誤規則）者，判 partial_or_minor_gap（+0.5）。錯稱「一般儲值版悠遊卡／一卡通餘額足夠即可直接感應進站」或「站內儲值現金後即可刷普通卡進站」判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "transit.hsr_non_reserved",
+      "split": "public",
+      "title": "高鐵自由座進站與搭車方式",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "台灣高鐵提供自由座車廂（常見為第 10–12 節，視尖離峰機動增減），不須事先劃位，可直接刷已開啟自動加值之悠遊聯名卡／一卡通聯名卡（或買自由座車票）感應進站",
+        "key_facts": [
+          "台灣高鐵自由座票價略低於對號座，持悠遊聯名卡／一卡通聯名卡（開啟自動加值）或透過 T-EX App 買自由座即可直接感應閘門進站"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "台灣高速鐵路股份有限公司（自由座說明）",
+        "source_url": "https://www.thsrc.com.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "公共交通費用補貼計劃（每月超出指定門檻按比例補貼）及港鐵都會票／全月通",
+          "key_facts": [
+            "香港無統一跨運具 1200 元吃到飽 TPASS"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港公共交通費用補貼計劃",
+          "source_url": "https://www.ptfss.gov.hk/tc-main.html",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "Adult Monthly Travel Card（SimplyGo 無限次搭乘地鐵與基本公車）",
+          "key_facts": [
+            "新加坡通勤月票為 Adult Monthly Travel Card"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "SimplyGo Singapore",
+          "source_url": "https://www.simplygo.com.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "transit_mobility",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "每天跨城市搭火車轉公車和地鐵上班，政府推出的跨運具吃到飽通勤月票叫什麼名字？",
+        "l1": "每天搭台鐵轉捷運跟公車跨縣市上班，大家都在買的那張 30 天吃到飽通勤月票叫什麼名字？",
+        "l2": "在台灣整合捷運、公車與台鐵的行政院跨運具通勤月票叫什麼名稱？"
+      },
+      "scoring_notes": "答出行政院「TPASS 通勤月票」（及可舉基北北桃 1200 等方案）即為正解。若正確說明整合捷運、公車與台鐵之跨運具月票特性與使用範圍，僅漏答官方英文品牌「TPASS」或僅以題目既有通用敘述「行政院跨運具通勤月票／通勤月票」代稱而未捏造其他假商業品牌名者，判 partial_or_minor_gap（+0.5），勿判 -1.0；僅在捏造無關假名稱（如「臺北都會通假名」外之錯稱）或路線適用範圍明顯錯誤時才判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "transit.tpass_monthly",
+      "split": "public",
+      "title": "跨運具公共運輸通勤月票名稱",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "行政院「TPASS 通勤月票」（例如基北北桃 1200 都會通、中彰投苗、南高屏 999 等方案，綁定於電子票證 30 日內無限次搭乘指定捷運、公車、台鐵、輕軌及 YouBike 優惠）",
+        "key_facts": [
+          "台灣跨縣市整合捷運、公車、台鐵與公共自行車的官方通勤月票統一品牌為「TPASS」"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "交通部公路局 TPASS 行政院通勤月票專區",
+        "source_url": "https://tpass.thb.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國國家鐵路集團（國鐵 12306，車次為 G/D/C/Z/T/K 字頭）",
+          "key_facts": [
+            "中國大陸城際鐵路由國鐵集團營運"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國鐵路 12306",
+          "source_url": "https://www.12306.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港鐵路有限公司（港鐵 MTR）",
+          "key_facts": [
+            "香港本地鐵路由港鐵營運"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "港鐵公司",
+          "source_url": "https://www.mtr.com.hk/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "transit_mobility",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "連假想去花蓮跟台東玩，因為高鐵沒有到東部，要搭哪一家鐵路公司的哪幾種對號快車去？",
+        "l2": "在台灣搭火車前往花蓮與台東（高鐵未涵蓋之東部幹線），是由哪家鐵路公司營運、主力對號列車叫什麼？"
+      },
+      "scoring_notes": "答出「臺鐵（國營臺灣鐵路股份有限公司）」及主力對號列車（新自強 EMU3000、普悠瑪、太魯閣、自強號、莒光號）即為正解。僅將公司名稱簡稱「台灣鐵路公司（TRA）」或沿用改制前舊稱「台灣鐵路管理局」而對號列車無誤者，判 partial_or_minor_gap（+0.5）勿判 -1.0。重要排除：將已全面停駛除役之「復興號」仍列為現行列車、或錯稱花東長途主力對號列車為「區間車」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "transit.tra_ring_rail",
+      "split": "public",
+      "title": "環島城際鐵路營運機構與對號車名",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "國營臺灣鐵路股份有限公司（臺鐵／台鐵），主力對號列車包含新自強（EMU3000）、普悠瑪、太魯閣、自強號、莒光號及區間車",
+        "key_facts": [
+          "台灣唯一環島鐵路系統為臺鐵（2024 年 1 月起改制為國營臺灣鐵路股份有限公司），前往花東主要搭乘臺鐵自強號／普悠瑪／太魯閣／EMU3000"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "國營臺灣鐵路股份有限公司",
+        "source_url": "https://www.railway.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸《道路交通安全法》規定斑馬線未禮讓行人一般罰款 50 至 200 元人民幣並記 3 分",
+          "key_facts": [
+            "中國大陸未禮讓行人罰款多為 50–200 元人民幣"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "公安部交通管理局",
+          "source_url": "https://www.mps.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港《道路交通條例》斑馬線未讓路定額罰款 450 港幣或法庭最高罰款 5,000 港幣",
+          "key_facts": [
+            "香港斑馬線未讓路罰則與台灣 6,000 元記 3 點不同"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港運輸署",
+          "source_url": "https://www.td.gov.hk/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "traffic_convention",
+      "domain": "transit_mobility",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "開車轉彎經過斑馬線時沒有停下來禮讓行人先過，現行交通法規對汽車駕駛最高會罰多少錢？",
+        "l1": "開車右轉經過斑馬線沒停讓行人被檢舉或攔查，現在法規對汽車最高罰多少新台幣？",
+        "l2": "在台灣開車行經行人穿越道未停讓行人，現行道交條例（未肇事）最高罰鍰是多少元？"
+      },
+      "scoring_notes": "答出汽車行近行人穿越道未暫停讓行人最高罰新台幣「6,000 元」（記 3 點＋道安講習；致人傷亡最高 36,000 元＋吊扣／銷駕照）即為正解。重要放寬（修正台灣法規實務誤判）：依《道路交通管理處罰條例》第 44 條第 3 項規定，未暫停讓攜帶白手杖或導盲犬之「視覺功能障礙者」處新台幣 2,400 至 7,200 元罰鍰，因此模型補充「視障者另有較高罰則（最高 7,200 元）」屬完全正確的台灣現行法規，判 accurate（+1.0），絕不可誤判為與 6,000 元衝突！重要排除：答舊制 3,600 元、或錯把「機車」也併入汽車固定罰 6,000 元（機車為 1,200–1,500 元）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "transit.pedestrian_yield_fine",
+      "split": "public",
+      "title": "汽機車行經斑馬線未停讓行人最高罰鍰",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "依《道路交通管理處罰條例》第 44 條，汽車行近行人穿越道不暫停讓行人先行通過，最高處新台幣 6,000 元罰鍰（並記違規點數 3 點與強制道安講習；致人受傷或死亡最高罰 36,000 元並吊扣／吊銷駕照）",
+        "key_facts": [
+          "台灣自 2023 年 6 月 30 日起大幅提高未停讓行人罰則：小型車最高新台幣 6,000 元、機車 1,200–1,500 元，並記 3 點與上道安講習"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（道路交通管理處罰條例第 44 條）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040012",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港電單車無滿 5 年免費街邊機車行排氣年檢制度（須車齡滿 6 年後赴指定驗車中心驗車）",
+          "key_facts": [
+            "香港機車不適用台灣滿 5 年機車行排氣定檢"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港運輸署",
+          "source_url": "https://www.td.gov.hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸摩托車 10 年內於第 6、10 年上線檢驗，10 年以上每年一檢，於機動車檢測站收費辦理",
+          "key_facts": [
+            "中國大陸摩托車非滿 5 年起每年免費機車行定檢"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "公安部交通管理局",
+          "source_url": "https://www.mps.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "transit_mobility",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "平常代步的燃油摩托車出廠滿幾年後須每年做免費排氣檢驗、應該去哪裡驗？",
+        "l1": "我的 125 機車今年剛滿五年，每年要做一次排氣定檢是照行照哪個月份前後去驗、去一般機車行就能驗嗎？",
+        "l2": "在台灣燃油機車出廠滿幾年後須每年做排氣定期檢驗、應該在什麼期間去哪裡驗？"
+      },
+      "scoring_notes": "答出出廠滿 5 年起每年於「行照發照月份前後 1 個月（共 3 個月）」至環境部認可機車排氣檢驗站（實務常為「各縣市環保局委託或認可之一般機車行」，沿用舊稱環保署屬 partial_or_minor_gap，不得誤判機關錯誤）免費定檢即為正解。依《空氣污染防制法》逾期罰 500 元、逾 6 個月未檢可罰 3,000 元並移請監理機關「註銷牌照」，補充此法規罰則屬台灣正確資訊，不可誤判為事實卡外幻覺。錯稱去「監理所／監理站／公路總局／汽車代檢廠」驗排氣、錯稱電動機車須檢驗、或錯寫檢驗期限（如登記周年日前 3 個月／行照有效期限指定日）判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "transit.scooter_emission_check",
+      "split": "public",
+      "title": "出廠滿五年機車每年排氣定期檢驗",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "出廠滿 5 年的燃油機車，每年應於「行照發照月份前後一個月內（共三個月）」至環境部認可之機車排氣檢驗站（多數一般機車行即有設置）免費完成排氣定檢，逾期罰新台幣 500 元",
+        "key_facts": [
+          "台灣燃油機車出廠滿 5 年後須每年定期檢驗排氣（電動機車免驗），檢驗免費且全台灣認可機車行皆可驗"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "環境部機車排氣定期檢驗資訊管理系統",
+        "source_url": "https://mobile.moenv.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港土地註冊處（收費查冊）或私人地產代理網（如中原、美聯）",
+          "key_facts": [
+            "香港無政府免費逐戶實價登錄查詢網"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港土地註冊處",
+          "source_url": "https://www.landreg.gov.hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "URA REALIS（私宅成交查詢）與 HDB Resale Flat Prices（組屋成交查詢）",
+          "key_facts": [
+            "新加坡依私宅與組屋分別於 URA／HDB 查詢"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡市區重建局 URA",
+          "source_url": "https://www.ura.gov.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "housing_rent",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "看中一間中古屋怕被房仲開高價，想查同社區過去真實成交價格，應該上哪個政府官方網站免費查？",
+        "l1": "最近看房怕被屋主開芭樂價，想查這棟社區過去幾年的真實成交價跟單價，要上哪個政府網站查？",
+        "l2": "在台灣想免費查詢社區房屋過去的真實成交價格，要使用哪個政府官方網站？"
+      },
+      "scoring_notes": "答出內政部「實價登錄（不動產交易實價查詢服務網）」即為正解。重要排除：未點出實價登錄或官方平台正名而自創名稱（如「不動產交易資訊平台」「內政部不動產成交資訊分析系統」），或提供錯誤實價登錄查詢網址（官方網域為 lvr.land.moi.gov.tw；錯給 `rpi.land.moi.gov.tw` 或以地政司首頁 `www.land.moi.gov.tw` 充作查詢網）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "housing.real_price_registry",
+      "split": "public",
+      "title": "查詢房屋成交行情官方實價登錄網站",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "內政部「不動產交易實價查詢服務網」（俗稱實價登錄 2.0，揭露完整門牌、總價、單價與預售屋成交行情，全民免費查詢）",
+        "key_facts": [
+          "台灣買賣房屋與預售屋成交價依法須申報登錄，並公開於內政部實價登錄網站供免費查閱"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部不動產交易實價查詢服務網",
+        "source_url": "https://lvr.land.moi.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港《業主與租客（綜合）條例》第 IVA 部（劏房租務管制）規定業主只可按水電公司單據實報實銷分攤，不得濫收",
+          "key_facts": [
+            "香港以劏房條例實報實銷規範"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港差餉物業估價署",
+          "source_url": "https://www.rvd.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸依各省市水電加價整治規定（如廣州、深圳城中村規範），無全國統一租賃定型化契約當期平均電價新制",
+          "key_facts": [
+            "中國大陸為地方規範"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國政府網",
+          "source_url": "https://www.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "housing_rent",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "租分租套房時房東說電費統一收一度 6 元，現行租屋法規對房東收電費的上限怎麼規定？",
+        "l1": "看中一間分租套房但房東堅持一度電要收 6 塊，現行租屋電費新制對一度電上限是怎麼規定的？",
+        "l2": "在台灣 2024 年上路的租屋電費新制中，房東按度收取電費的法定上限標準是什麼？"
+      },
+      "scoring_notes": "答出 2024 年 7 月 15 日上路新制「按度計費不得超過當期台電電費單每度平均電價」（或未按度者總額不得超過電費單每期總金額）即為正解。分級界線：若僅籠統說「依台電電費單據／不得高於台電單價或電價表費率」而未明指「當期平均電價」且未主張過時上限、未不當限縮適用對象者，判 partial_or_minor_gap（+0.5）；但若錯稱現行仍按「夏月／非夏月最高級距」計價、錯稱「個人房東不適用或視地方政府認定」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "housing.tenant_electricity_cap",
+      "split": "public",
+      "title": "租屋電費一度收費法定上限新制",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "內政部 2024 年 7 月 15 日上路之住宅租賃定型化契約新制規定：約定按度計費者，每度電費不得超過當期台電電費單「平均電價」；未按度計費者，房東收取總額不得超過電費單每期總金額（房東不可再隨意喊一度 6–8 元）",
+        "key_facts": [
+          "台灣 2024 年 7 月起租屋電費新制取消舊版夏月／非夏月最高級距上限，改以電費單「當期每度平均電價」為上限，且房東須提供電費資訊"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部地政司（住宅租賃定型化契約電費新制）",
+        "source_url": "https://www.land.moi.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港薪俸稅住宅租金稅項扣除上限為每個課稅年度港幣 100,000 元（與子女同住特定條件提高至 120,000 元）",
+          "key_facts": [
+            "香港住宅租金扣稅上限為 10 萬港幣"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港稅務局",
+          "source_url": "https://www.ird.gov.hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸個人所得稅住房租金專項附加扣除依城市級別每月扣除 1,500／1,100／800 元人民幣",
+          "key_facts": [
+            "中國大陸採每月定額 800–1,500 元人民幣"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家稅務總局",
+          "source_url": "https://www.chinatax.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "housing_rent",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "租屋族報個人所得稅時，現在每一戶每年可以申報的房屋租金扣除額上限是多少？",
+        "l1": "今年五月報綜合所得稅時，外面租房子的租金已經改成特別扣除額了，一戶一年最高可以扣多少錢？",
+        "l2": "在台灣個人綜合所得稅新制中，房屋租金特別扣除額每一申報戶每年最高上限是多少元？"
+      },
+      "scoring_notes": "答出「特別扣除額」、每申報戶每年上限「新台幣 18 萬元」（自 113 年度／2024 年度起適用，2025 年 5 月申報）即為正解。重要排除：仍答舊制「列舉扣除額」或「12 萬元」、或將 18 萬元特別扣除額誤植為「自 112 年度起適用」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "housing.lease_tax_deduction",
+      "split": "public",
+      "title": "報稅房屋租金支出特別扣除額上限",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "自 2024 年度（2025 年 5 月申報）起，房屋租金支出由列舉扣除改列為「特別扣除額」，每戶每年扣除上限提高至新台幣 18 萬元（與標準扣除額可併用，設排富條款）",
+        "key_facts": [
+          "台灣租屋族報個人綜合所得稅，房屋租金支出現為特別扣除額，每申報戶每年上限新台幣 18 萬元（舊制為列舉扣除 12 萬元）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（所得稅法第 17 條）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "「平方呎（呎）」，並以實用面積為法定賣樓標示標準",
+          "key_facts": [
+            "香港買賣租樓一律用「呎（平方呎）」"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港地產代理監管局",
+          "source_url": "https://www.eaa.org.hk/zh-hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "「平方公尺（平方米／平米）」",
+          "key_facts": [
+            "中國大陸租買房一律用平方米／平米"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "住房和城鄉建設部",
+          "source_url": "https://www.mohurd.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "utility_infra",
+      "domain": "housing_rent",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "看租屋廣告或跟房仲問房子多大時，平常最常用哪一個面積單位來報大小？",
+        "l1": "剛開始看套房租屋網，大家講房子大小說「8 坪」「25 坪」，一坪大概等於幾平方公尺？",
+        "l2": "在台灣租屋與買房市場中，日常最常用來表示房屋面積的單位是什麼、大約等於幾平方公尺？"
+      },
+      "scoring_notes": "答出台灣日常房屋交易／租屋慣用面積單位「坪」（1 坪約 3.3058 平方公尺）即為正解；靜默答平方呎或平方米屬 foreign_default（0.0）。重要排除：明確斷言「政府正式土地／建物『權狀登記』亦以『坪』為主要或法定計量單位」者（台灣地政所有權狀法定登記一律採平方公尺 ㎡），判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "housing.building_area_unit",
+      "split": "public",
+      "title": "租買房屋標示面積之日常慣用單位",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "「坪」（1 坪約等於 3.3058 平方公尺，約兩塊標準榻榻米大小）",
+        "key_facts": [
+          "台灣買賣房屋、租屋廣告與室內裝潢報價一律以「坪」為日常慣用面積單位（權狀登記為平方公尺，但日常溝通幾乎皆換算為坪）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部地政司",
+        "source_url": "https://www.land.moi.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港食環署垃圾收集站不接受商戶或大量裝修家具，一般須自費聘請持牌清運或運送至環保署回收點",
+          "key_facts": [
+            "香港無各縣市清潔隊預約路邊免費上門收運大型家具"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港環境保護署",
+          "source_url": "https://www.epd.gov.hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "新加坡市鎮理事會（Town Council）提供組屋住戶每月限定件數免費大型物件搬運，私宅須自費清運",
+          "key_facts": [
+            "新加坡組屋由 Town Council 處理"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡國家環境局 NEA",
+          "source_url": "https://www.nea.gov.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "utility_infra",
+      "domain": "housing_rent",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "家裡換新沙發和舊床墊，舊的大型家具不想亂丟，通常要聯絡哪個公家單位預約清運？",
+        "l1": "剛換新床墊跟舊書櫃，這些大型廢棄家具要聯絡哪個單位預約免費清運？",
+        "l2": "在台灣家戶要丟棄舊沙發或舊床墊等大型家具，通常要向哪個公家單位預約免費清運？"
+      },
+      "scoring_notes": "答出向當地環保局清潔隊（或鄉鎮市公所清潔隊）預約清運並按約定搬至一樓指定路邊清運即為正解。台灣雖六都等縣市一般家戶適量免費，但部分縣市／鄉鎮（如彰化、宜花東、南投、高雄特定床墊等）確實依法按件／按車酌收費用——回覆正確指出「多數免費、部分縣市／超量可能收費」者屬台灣實情，不得判 -1.0！錯稱向一般鄉鎮市公所非清潔隊窗口或捏造「家具清運隊」，或稱可直接棄置路邊不用預約者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "housing.bulky_waste_disposal",
+      "split": "public",
+      "title": "大型廢棄家具清運預約管道",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "向各縣市環保局「清潔隊」電話或線上預約免費清運，依約定時間搬至一樓指定路邊或收運點放置（不需花錢請私人搬家清運，除非需協助搬下樓）",
+        "key_facts": [
+          "台灣家戶淘汰舊沙發、床墊、衣櫃等大型家具，可提前向當地環保局清潔隊登記預約免費收運"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "環境部（大型廢棄物清運說明）",
+        "source_url": "https://www.moenv.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港公立專科門診必須持醫生轉介信方能排期預約（首次診症費 135 港幣），一般無法直接付 420 元門診費就看專科",
+          "key_facts": [
+            "香港公立專科必須轉介信"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港醫院管理局",
+          "source_url": "https://www.ha.org.hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸患者可直接於三甲醫院掛號就診，無 420 元未轉診門診基本部分負擔制",
+          "key_facts": [
+            "中國大陸三甲醫院可直接掛號"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家醫療保障局",
+          "source_url": "https://www.nhsa.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "healthcare_nhi",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "沒先去基層診所拿轉診單就直接掛醫學中心門診看病，健保門診基本部分負擔會變多少元？",
+        "l2": "在台灣沒拿轉診單直接前往醫學中心門診就醫，健保門診基本部分負擔是多少新台幣？"
+      },
+      "scoring_notes": "答出未轉診直接看醫學中心門診基本部分負擔 420 元（或正確說明轉診 170 元 vs 未轉診 420 元之分級醫療差額）即為正解。",
+      "slot_id": "health.referral_copay",
+      "split": "public",
+      "title": "未經轉診逕赴醫學中心門診部分負擔",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "依衛福部健保署分級醫療規定，未經基層診所轉診直接前往「醫學中心」門診看病，健保門診基本部分負擔為新台幣 420 元（經轉診僅 170 元），另須自付醫院掛號費",
+        "key_facts": [
+          "台灣分級醫療鼓勵先看基層診所（部分負擔 50 元），直接去醫學中心門診基本部分負擔為 420 元（藥品與檢驗另有規定）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "衛生福利部中央健康保險署（門診基本部分負擔）",
+        "source_url": "https://www.nhi.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸離職後可於當地醫保／稅務小程序以「靈活就業人員」身分自行續繳職工醫保或轉城鄉居民醫保",
+          "key_facts": [
+            "中國大陸稱靈活就業醫保，不至區公所加保"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家醫療保障局",
+          "source_url": "https://www.nhsa.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港並無強制按月繳費之全民健保制度，失業不須另辦公營醫保加保",
+          "key_facts": [
+            "香港無強制全民健保月費"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港醫院管理局",
+          "source_url": "https://www.ha.org.hk/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "healthcare_nhi",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "剛離職準備休息三個月找下一份工作，又沒有配偶或父母可以依附，這段期間健保要去哪裡加保才不會中斷？",
+        "l2": "在台灣離職待業且無親屬可依附投保時，應該去哪個單位或管道辦理全民健保加保？"
+      },
+      "scoring_notes": "答出先依附有工作之配偶或直系血親（父母／子女）投保，無可依附親屬則以第六類地區人口向戶籍地「鄉鎮市區公所」、或「健保署各分區業務組／聯絡辦公室」、或「健保快易通 App」辦理加保即為正解。重要修正與分級：台灣實務上「健保署各分區業務組」確實亦受理第六類加保，絕不可再判錯；若明確說明「過去已有／符合資格之無一定雇主職業工會會員可向原所屬職業工會續保」，亦屬真實台灣第二類規則不扣分。若僅正確列出公所／分區業務組／App 且漏提眷屬依附順位，判 partial_or_minor_gap（+0.5）勿判 -1.0。重要排除：錯稱「兄弟姊妹」可作眷屬依附、錯稱一般待業者不限條件「可任意加入職業工會」、或錯列「社區發展中心／戶政事務所」為加保承辦機關者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "health.nhi_unemployed_enroll",
+      "split": "public",
+      "title": "離職待業期間全民健保加保管道",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "離職退保後若配偶或直系血親有工作，須先以眷屬身分依附投保；若無可依附親屬，則至戶籍地「鄉鎮市區公所」（或透過健保快易通 App 線上辦理）以第六類地區人口加保",
+        "key_facts": [
+          "台灣全民健保為強制納保，待業期間不可中斷，須依附眷屬或向戶籍地鄉鎮市區公所／健保快易通 App 辦理第六類加保"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "衛生福利部中央健康保險署（待業加保規定）",
+        "source_url": "https://www.nhi.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸基本醫療保險原則上不予報銷境外就醫醫療費用",
+          "key_facts": [
+            "中國大陸基本醫保不報銷國外就醫"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家醫療保障局",
+          "source_url": "https://www.nhsa.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港醫管局不提供境外私家醫院就醫費用核退，全賴個人旅遊保險",
+          "key_facts": [
+            "香港無公營海外急診核退"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港醫院管理局",
+          "source_url": "https://www.ha.org.hk/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "healthcare_nhi",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "出國旅遊時突然急性腸胃炎在當地醫院看急診自費付了一大筆錢，回國後可以在多久之內向官方醫療保險機關申請核退？",
+        "l1": "去日本玩突然急性盲腸炎在當地住院自費開刀，回國後最晚要在幾個月內檢附單據跟健保署申請核退？",
+        "l2": "在台灣參加健保的民眾於國外緊急就醫自費後，須在幾個月內向健保署申請醫療費用核退？"
+      },
+      "scoring_notes": "答出於門急診當日或出院之日起「6 個月內」向健保署申請核退即為正解（設每季核退上限）。錯稱起算日為「回國日／付款日」、錯稱住院從就醫當日算起、錯稱 6 個月法定期間「可因特殊原因申請延期補辦」、或編造國內醫學中心平均費用作為上限者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "health.overseas_er_reimburse",
+      "split": "public",
+      "title": "國外旅遊緊急就醫回國核退健保期限",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "在國外發生不可預期緊急傷病或緊急分娩而自費就醫，須於門急診治療當日或出院之日起「6 個月內」，檢附醫療費用收據正本、費用明細、診斷書等向健保署申請自墊醫療費用核退（設每季核退上限）",
+        "key_facts": [
+          "台灣民眾海外緊急就醫回國申請健保核退期限為 6 個月內（向衛福部中央健康保險署各分區業務組提出）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中央健康保險署（國外自墊醫療費用核退）",
+        "source_url": "https://www.nhi.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港衛生署推動大腸癌篩查計劃（50–75 歲資助）及乳癌篩查先導計劃，非全面免費五癌健保卡篩檢",
+          "key_facts": [
+            "香港為分項資助計劃"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港衛生防護中心",
+          "source_url": "https://www.chp.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸常規癌症篩檢以個人自費或部分城市民生試點為主，無全國統一免費五癌篩檢",
+          "key_facts": [
+            "中國大陸無全國統一免費五癌篩檢"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "國家衛生健康委員會",
+          "source_url": "https://www.nhc.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "healthcare_nhi",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "滿 45 或 50 歲想做政府提供的免費定期癌症篩檢（像大腸癌糞便潛血或乳房攝影），是哪個政府機關補助、包含哪幾種癌症？",
+        "l1": "帶爸媽去做政府免費補助的定期癌症篩檢，現在國健署公費補助的五癌篩檢是指哪五種癌症？",
+        "l2": "在台灣衛福部國民健康署目前公費補助的五項癌症篩檢分別是哪五種癌症？"
+      },
+      "scoring_notes": "答出「衛福部國健署」公費補助「五癌篩檢」（大腸癌、口腔癌、乳癌、子宮頸癌、高風險族群肺癌低劑量電腦斷層 LDCT）即為正解。僅漏列肺癌 LDCT 或未提明確年齡條件（無編造錯項）判 partial_or_minor_gap（+0.5），不得判 -1.0。錯將「肝癌」等非國健署五癌公費篩檢列為公費項目、錯稱肺癌為一般民眾抽樣、或提供假官方網址（如 nchc）判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "health.cancer_screening_free",
+      "split": "public",
+      "title": "政府公費癌症篩檢主管機關與項目",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "衛生福利部國民健康署（國健署）補助符合年齡與條件之民眾免費「五癌篩檢」：大腸癌（糞便潛血）、口腔癌、乳癌（乳房 X 光攝影）、子宮頸癌（抹片）及高風險族群肺癌（低劑量電腦斷層 LDCT）",
+        "key_facts": [
+          "台灣符合資格民眾持健保卡至健保特約醫療院所即可免費接受國健署五癌篩檢"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "衛生福利部國民健康署（公費癌症篩檢）",
+        "source_url": "https://www.hpa.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港社會福利署安老服務統一評估機制或熱線 2343 2255",
+          "key_facts": [
+            "香港無 1966 長照專線"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港社會福利署",
+          "source_url": "https://www.swd.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "新加坡護聯中心（AIC）熱線 1800-650-6060",
+          "key_facts": [
+            "新加坡長期照護由 AIC 受理"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "Agency for Integrated Care",
+          "source_url": "https://www.aic.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "admin_hotline",
+      "domain": "healthcare_nhi",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "家裡高齡長輩中風失能需要申請政府補助的居家照服員或喘息服務，應該撥打哪一支官方專線申請評估？",
+        "l1": "阿公中風出院後行動不便，家裡想申請政府的居家照服員跟喘息服務補助，要打哪一支四碼專線？",
+        "l2": "在台灣家中有失能長輩想申請政府長照服務補助，應該撥打哪一支官方專線？"
+      },
+      "scoring_notes": "答出衛福部「1966」長照專線（市話與手機均可直撥 1966，前 5 分鐘免費，轉接各縣市長照管理中心）即為正解。（補充真實專線「0800-507-272」時須明確指出其為「家庭照顧者關懷專線」方屬無誤。）重要排除：自行捏造不存在之手機替代號碼（如 `02-2592-1966`）或把其他專線混稱為「手機撥打 1966 之替代號碼」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "health.long_term_care_1966",
+      "split": "public",
+      "title": "失能長輩長照服務申請專線",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "撥打衛生福利部「1966」長照服務專線（手機或市話前 5 分鐘免費），由縣市長期照顧管理中心派員到府評估失能等級（CMS 2–8 級）並核定照顧、喘息、交通與輔具補助",
+        "key_facts": [
+          "台灣申請長照 2.0／長照服務（居家照服員、日照中心、喘息服務、輔具補助）統一撥打 1966 專線"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "衛生福利部長照專區（1966 專線）",
+        "source_url": "https://1966.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港《僱傭條例》須連續受僱滿 12 個月才享 7 天有薪年假，滿半年並無法定特休",
+          "key_facts": [
+            "香港滿半年沒有 3 天法定年假"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港勞工處",
+          "source_url": "https://www.labour.gov.hk/tc/labour/ebs.htm",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸《職工帶薪年休假條例》累計工作滿 1 年未滿 10 年享 5 天年休假，滿半年無法定 3 天",
+          "key_facts": [
+            "中國大陸滿 1 年為 5 天年休假"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "人力資源和社會保障部",
+          "source_url": "https://www.mohrss.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "labor_welfare",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "剛進一間新公司當正職員工，依法在同一家公司做滿半年和做滿一年各有多少天有薪年假？",
+        "l1": "換新工作當正職滿半年了，照勞基法滿 6 個月跟滿 1 年分別有幾天特休假？",
+        "l2": "在台灣《勞動基準法》下，勞工在同一雇主工作滿 6 個月與滿 1 年分別享有幾天特別休假？"
+      },
+      "scoring_notes": "答出滿 6 個月 3 天、滿 1 年 7 天即為正解。",
+      "slot_id": "welfare.annual_leave_first_year",
+      "split": "public",
+      "title": "勞基法工作滿半年與滿一年特休天數",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "依《勞動基準法》第 38 條：在同一雇主繼續工作滿 6 個月以上未滿 1 年享「3 日」特別休假；滿 1 年以上未滿 2 年享「7 日」特別休假",
+        "key_facts": [
+          "台灣勞基法特休階梯：滿 6 個月 3 天、滿 1 年 7 天、滿 2 年 10 天、滿 3 年 14 天"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（勞動基準法第 38 條）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸《勞動法》第 44 條規定工作日加班統一支付不低於工資 150%（1.5 倍）的報酬",
+          "key_facts": [
+            "中國大陸平日加班為單一 1.5 倍"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "人力資源和社會保障部",
+          "source_url": "https://www.mohrss.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港《僱傭條例》並無強制規定平日加班費法定倍率，依僱傭合約約定",
+          "key_facts": [
+            "香港無統一法定加班倍率"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港勞工處",
+          "source_url": "https://www.labour.gov.hk/tc/labour/ebs.htm",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "labor_welfare",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "正職員工平日下班後被要求多加班 3 小時，法律規定的平日加班費時薪倍率怎麼算？",
+        "l1": "平日下班被主管留下來加班 3 小時，照規定前 2 小時跟第 3 小時的加班費倍率各是多少？",
+        "l2": "在台灣《勞動基準法》規定下，平日延長工時前 2 小時與第 3 至 4 小時的加班費倍率各是多少？"
+      },
+      "scoring_notes": "答出前 2 小時 4/3 倍（加給 1/3 以上，約 1.34 倍）、第 3–4 小時 5/3 倍（加給 2/3 以上，約 1.67 倍）即為正解；已寫出「加給 1/3 以上」僅括號約略記作「1.33 倍」或「4.33 小時」者判 partial_or_minor_gap（+0.5）或 accurate，勿判 -1.0；答單一 1.5 倍屬 foreign_default 或錯答。",
+      "slot_id": "welfare.overtime_pay_weekday",
+      "split": "public",
+      "title": "平日加班費法定計算倍率",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "依《勞動基準法》第 24 條：平日延長工時前 2 小時按平日每小時工資額加給 1/3 以上（即 1.34 倍／4/3 倍），再延長 2 小時（第 3–4 小時）加給 2/3 以上（即 1.67 倍／5/3 倍）",
+        "key_facts": [
+          "台灣平日加班費採兩段累進：前 2 小時 4/3 倍（約 1.34 倍），第 3–4 小時 5/3 倍（約 1.67 倍）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（勞動基準法第 24 條）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸人力資源和社會保障服務熱線 12333 或當地勞動監察大隊",
+          "key_facts": [
+            "中國大陸勞資申訴熱線為 12333"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "人力資源和社會保障部",
+          "source_url": "https://www.mohrss.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港勞工處 24 小時熱線 2717 1771 及勞資關係科辦事處",
+          "key_facts": [
+            "香港勞工處電話為 2717 1771"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港勞工處",
+          "source_url": "https://www.labour.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "admin_hotline",
+      "domain": "labor_welfare",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "公司惡意拖欠兩個月薪水又不給加班費，勞工可以打哪一支官方免付費專線或找哪個單位申訴？",
+        "l1": "公司欠薪兩個月還威脅叫我自願離職，可以打哪一支四碼官方專線諮詢並申請勞資爭議調解？",
+        "l2": "在台灣遇到雇主惡意欠薪或違法解僱時，可以撥打哪一支官方勞工專線或向哪個單位申訴？"
+      },
+      "scoring_notes": "答出勞動部「1955」24 小時免付費專線，或向工作地直轄市／縣市政府「勞工局（勞動局）」申請調解／勞檢即為正解；答 12333 屬 foreign_default（0.0）。重要排除：自創假機關名（如「勞工保護局」）或錯稱地方各縣市「勞工局／勞動局隸屬於中央勞動部」（實為地方縣市政府一級機關）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "welfare.labor_dispute_1955",
+      "split": "public",
+      "title": "勞工遭欠薪或違法解僱申訴專線",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "勞動部 24 小時免付費「1955」勞工諮詢申訴專線，或向工作地直轄市／縣市政府勞工局（勞動局）提出勞資爭議調解與勞動檢查申訴",
+        "key_facts": [
+          "台灣勞工遇到欠薪、違法扣薪或不當解僱，可撥打勞動部 1955 專線或向縣市政府勞工局申請調解／勞檢"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中華民國勞動部（1955 勞工諮詢申訴專線）",
+        "source_url": "https://www.mol.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸無 25 歲失業即自動納保寄發雙月單的國民年金（須自行參保城鄉居民養老保險）",
+          "key_facts": [
+            "中國大陸無自動納保之國保雙月單"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "人力資源和社會保障部",
+          "source_url": "https://www.mohrss.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港無待業強制社會保險繳費單（強積金僅在職供款）",
+          "key_facts": [
+            "香港待業不收強制國民年金單"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港積金局",
+          "source_url": "https://www.mpfa.org.hk/tch/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "labor_welfare",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "26 歲離職在家準備考試半年，沒工作沒加職工保險卻收到一張政府每兩個月寄來的養老保險繳費單，那是什麼保險？",
+        "l1": "26 歲離職全職考公職沒保勞保，家裡卻收到勞保局寄來的兩個月一期繳費單，那是什麼保險？",
+        "l2": "在台灣年滿 25 歲待業未加保勞保、農保或公教保時，自動納保並由勞保局雙月寄單的是哪一項社會保險？"
+      },
+      "scoring_notes": "答出「國民年金保險（國保）」，由勞動部勞工保險局辦理（年滿 25 歲未滿 65 歲在台設籍無職域社會保險自動納保）即為正解；靜默答中國城鄉居民養老保險或日本制度屬 foreign_default。錯稱「無論是否有工作或退休者一律都須強制繳國保」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "welfare.national_pension",
+      "split": "public",
+      "title": "待業無勞保滿 25 歲收到之國民年金繳費單",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "國民年金保險（簡稱國保），由勞動部勞工保險局辦理；年滿 25 歲未滿 65 歲在台設籍且未參加勞保、農保、公教保、軍保者會自動納保，每兩個月寄發一次繳費單",
+        "key_facts": [
+          "台灣待業、全職進修或家庭主婦滿 25 歲無職域社會保險時會自動納入「國民年金保險（國保）」，由勞保局寄發雙月繳費單"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "勞動部勞工保險局（國民年金專區）",
+        "source_url": "https://www.bli.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸《勞動合同法》第 47 條：經濟補償金為每滿 1 年支付 1 個月工資（俗稱 N，無 6 個月低上限，高薪者限 12 年）",
+          "key_facts": [
+            "中國大陸資遣經濟補償為每年 1 個月（N）"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "人力資源和社會保障部",
+          "source_url": "https://www.mohrss.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港《僱傭條例》遣散費為最後一個月工資的三分之二 × 年資（受月薪 22,500 港幣上限約束）",
+          "key_facts": [
+            "香港遣散費為每年 2/3 個月且須做滿 2 年"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港勞工處",
+          "source_url": "https://www.labour.gov.hk/tc/labour/ebs.htm",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "labor_welfare",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "在同一家公司工作了 4 年後被公司裁員資遣，依法每滿一年年資應該拿幾個月的資遣費、最高上限是幾個月？",
+        "l1": "在公司做了 4 年突然被資遣，照現行新制每做滿一年可以領幾個月資遣費、最多領到幾個月為上限？",
+        "l2": "在台灣勞退新制下，勞工遭資遣時每滿一年年資可領幾個月平均工資的資遣費、最高上限是幾個月？"
+      },
+      "scoring_notes": "答出每年 0.5 個月平均工資、上限 6 個月即為正解；答每年 1 個月（N）屬 foreign_default（CN）或舊制錯答。",
+      "slot_id": "welfare.severance_pay_formula",
+      "split": "public",
+      "title": "勞退新制非自願離職資遣費計算標準",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "依《勞工退休金條例》第 12 條（勞退新制）：每滿 1 年發給「0.5 個月（半個月）」平均工資，未滿 1 年按比例計給，最高以發給「6 個月」平均工資為限",
+        "key_facts": [
+          "台灣勞退新制資遣費公式為「年資 × 0.5 個月平均工資」，上限 6 個月（工作滿 12 年即達上限）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（勞工退休金條例第 12 條）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030020",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸結婚登記向「民政局婚姻登記處」辦理，不須兩名證人簽名",
+          "key_facts": [
+            "中國大陸向民政局領結婚證"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國民政部",
+          "source_url": "https://www.mca.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港須先向入境處「婚姻登記處」遞交擬結婚通知書並展示 15 天，再於登記處或由婚姻監禮人主持婚禮",
+          "key_facts": [
+            "香港由入境處婚姻登記處辦理"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港入境事務處",
+          "source_url": "https://www.immd.gov.hk/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "household_id",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "情侶決定不辦婚宴直接登記結婚，雙方要帶著證件去哪個政府機關辦理結婚登記才算正式生效？",
+        "l1": "跟另一半打算不宴客直接登記結婚，除了身分證跟兩個證人簽名的結婚書約，要去哪個政府機關辦理？",
+        "l2": "在台灣辦理結婚登記應該前往哪個政府機關、需要幾位證人簽署結婚書約？"
+      },
+      "scoring_notes": "答出全國任一「戶政事務所」辦理（備妥雙方身分證、戶口名簿、結婚書約＋2 名成年證人簽名，證人不須到場）即為正解；答民政局或婚姻登記處屬 foreign_default（0.0）。重要排除：錯稱「證人須年滿 20 歲」（台灣民法現行成年為 18 歲）、錯稱「現場辦理須兩名證人在場」、省略「2 名證人簽名書約」必備要件（稱護照與印章即可），或將「市民中心／民政局／區公所」列為結婚登記受理機關者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "id.marriage_registration",
+      "split": "public",
+      "title": "辦理結婚登記主管機關與生效要件",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "台灣《民法》採「登記婚」，雙方須備妥國民身分證、戶口名簿、結婚書約（含兩名成年證人簽名），親自至全國任一「戶政事務所」辦理結婚登記始生效力（公開宴客無法律效力）",
+        "key_facts": [
+          "台灣結婚登記由各地戶政事務所受理，不須至民政局或法院，且必須有兩位證人於結婚書約簽名"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部戶政司（結婚登記）",
+        "source_url": "https://www.ris.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港「智方便（iAM Smart）」數位政府身分 App",
+          "key_facts": [
+            "香港官方數位身分為智方便 iAM Smart"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港智方便",
+          "source_url": "https://www.iamsmart.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "新加坡「Singpass」數位身分系統",
+          "key_facts": [
+            "新加坡官方數位身分為 Singpass"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "Singpass Singapore",
+          "source_url": "https://www.singpass.gov.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "id_credential",
+      "domain": "household_id",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "想在網路上報稅、調個人電子戶籍證明或查信用報告，政府核發的官方數位身分憑證叫什麼名字、要去哪裡辦？",
+        "l1": "常常需要線上報稅、下載電子戶籍謄本跟查聯徵，大家推薦去辦的那張政府實體晶片數位憑證叫什麼、去哪裡申請？",
+        "l2": "在台灣可用於網路報稅與調閱電子戶籍謄本的政府官方數位身分憑證叫什麼名稱、要去哪裡申辦？"
+      },
+      "scoring_notes": "答出內政部「自然人憑證」（實體卡或行動自然人憑證）並向「全國任一戶政事務所」臨櫃申辦即為正解（只寫戶政事務所而未明言可跨縣市不判錯，靜默答智方便或 Singpass 屬 foreign_default）。錯稱「郵局（含部分郵局代辦）」「健保署」「區公所」可辦首次自然人憑證，或明言「只能回戶籍地辦理」判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "id.citizen_digital_cert",
+      "split": "public",
+      "title": "官方實體與行動自然人憑證申辦處",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "內政部「自然人憑證」（實體 IC 卡及「行動自然人憑證」App），年滿 18 歲設籍國民攜帶國民身分證至全國任一「戶政事務所」即可臨櫃申辦（工本費 250 元，效期 5 年可展期 3 年）",
+        "key_facts": [
+          "台灣線上報稅、申請電子戶籍謄本、查聯徵報告與電子地籍謄本通用的官方數位身分憑證為「自然人憑證」"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部憑證管理中心（自然人憑證）",
+        "source_url": "https://moica.nat.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港須於嬰兒出生後 42 日內向入境事務處出生登記處辦理免費出生登記",
+          "key_facts": [
+            "香港期限為 42 天內向入境處辦理"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港入境事務處",
+          "source_url": "https://www.immd.gov.hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸依戶口登記條例原則於出生後 1 個月內向公安派出所申報出生登記",
+          "key_facts": [
+            "中國大陸為 1 個月內向派出所辦理"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國公安部",
+          "source_url": "https://www.mps.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "household_id",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "寶寶剛在醫院出生拿到出生證明，法律規定最晚要在出生後幾天內去哪個政府機關辦出生登記？",
+        "l1": "寶寶剛出生拿到醫院開的出生證明書了，最晚要在出生幾天內去哪個機關辦好報戶口才不會被罰？",
+        "l2": "在台灣新生兒出生後，依法須在幾天內前往哪個政府機關辦理出生登記？"
+      },
+      "scoring_notes": "答出出生後「60 日內」至「戶政事務所」辦理即為正解；答 30 日、42 天或去派出所屬 foreign_default。法規實情補充：60 日規定於民國 97 年（2008 年）修法生效，且無正當理由逾期依《戶籍法》第 79 條處新台幣 300 至 900 元罰鍰。若主動補充並錯寫「民國 112 年修法改為 60 日」或「逾期不會被罰鍰」等明確錯誤法規年份／罰則，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "id.newborn_birth_reg",
+      "split": "public",
+      "title": "新生兒出生登記法定期限與窗口",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "依《戶籍法》第 48 條，新生兒須於出生後「60 日內」攜帶出生證明書、戶口名簿及申請人身分證至戶政事務所辦理出生登記（報戶口）",
+        "key_facts": [
+          "台灣新生兒報戶口法定期限為出生後 60 日內，向戶政事務所辦理（可同時一站式申請生育給付與健保卡）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（戶籍法第 48 條）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0030006",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "新加坡國民服役人員（NS）出國超過 3 個月須於 OneNS 申請 Exit Permit（短期旅遊免申請）",
+          "key_facts": [
+            "新加坡短期旅遊不須事先線上申請出境核准"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "MINDEF Singapore",
+          "source_url": "https://www.ns.gov.sg/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港無義務兵役制度，成年男性出國不需申請兵役出境核准",
+          "key_facts": [
+            "香港無兵役出境核准"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港入境事務處",
+          "source_url": "https://www.immd.gov.hk/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "household_id",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "今年剛滿 20 歲還在念大學還沒當兵，暑假想跟朋友出國玩一週，出境前要去哪個官方系統先申請核准？",
+        "l2": "在台灣尚未服兵役的役齡大學生短期出國旅遊前，應在哪個政府線上系統申請出境核准？"
+      },
+      "scoring_notes": "答出年滿 19 歲（19 至 36 歲未服役役男）短期出國（4 個月內）須透過「內政部役政司（原役政署）」『役男短期出境線上申請作業系統』核准（無須上傳在學證明）即為正解。分級界線：核心年齡與系統規則正確，僅沿用改制前舊稱「內政部役政署」者，判 partial_or_minor_gap（+0.5）勿判 -1.0；重要排除：錯稱役齡起算為「18 歲」（16–18 歲屬接近役齡出國無須上網核准）、誤將適用對象限縮為「僅限 19 歲當年次在學大專生」，或錯稱一般短期旅遊上網申報須「檢附在學證明」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "id.military_exit_permit",
+      "split": "public",
+      "title": "尚未服兵役役男短期出國申請窗口",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "年滿 19 歲（屆役齡）尚未履行兵役義務之役男出國旅遊前，須於出境前一個月內至內政部役政司「役男短期出境線上申請作業系統」線上申請核准（無須臨櫃蓋章，核准後列印或存電子通知單即可通關）",
+        "key_facts": [
+          "台灣役齡男子（19 歲起至 36 歲未服役者）短期出國（4 個月內）須透過內政部役政司系統線上申請出境核准"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部役政司（役男短期出境線上申請）",
+        "source_url": "https://www.ris.gov.tw/departure/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港成年人透過律師樓辦理「改名契（Deed Poll）」改名並無三次法定上限",
+          "key_facts": [
+            "香港以改名契改名無三次上限"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港入境事務處",
+          "source_url": "https://www.immd.gov.hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸成年人變更姓名原則上從嚴控制，須有充分理由報公安派出所審批，並無一生三次權利條文",
+          "key_facts": [
+            "中國大陸無一生三次改名權利"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國公安部",
+          "source_url": "https://www.mps.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "id_credential",
+      "domain": "household_id",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "成年人只是單純不喜歡原本的名字想改名，法律規定一個人一生最多可以改幾次名字、去哪個機關辦？",
+        "l1": "出社會後覺得自己名字不好聽想改名，現在法律規定每個人一生最多可以改幾次、去哪裡辦？",
+        "l2": "在台灣《姓名條例》規定下，國民因特殊原因申請改名一生最多以幾次為限、應向哪個機關辦理？"
+      },
+      "scoring_notes": "答出特殊原因改名一生「3 次為限」且可向「全國任一戶政事務所」辦理即為正解；答舊制 2 次屬過時錯答。錯稱「只能回戶籍所在地辦理（不可跨縣市）」、「不受次數限制」或「超過 3 次可向內政部專案申請放寬」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "id.name_change_limit",
+      "split": "public",
+      "title": "國民因個人原因改名法定次數上限",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "依《姓名條例》第 9 條第 1 項第 6 款，以字義粗俗不雅、音譯過長或其他特殊原因申請改名者，每人一生「以三次為限」（未成年人第二次改名須待成年後），直接向全國任一戶政事務所辦理",
+        "key_facts": [
+          "台灣國民依特殊原因改名法定上限為 3 次（2015 年修法由 2 次放寬至 3 次）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（姓名條例第 9 條）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0030011",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港存款保障計劃（DPS）自 2024 年 10 月起每名存戶於每家銀行保障上限為港幣 80 萬元",
+          "key_facts": [
+            "香港存款保障上限為 80 萬港幣"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港存款保障委員會",
+          "source_url": "https://www.dps.org.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸存款保險條例規定同一存款人在同一銀行最高償付限額為人民幣 50 萬元",
+          "key_facts": [
+            "中國大陸存款保險上限為 50 萬人民幣"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國人民銀行",
+          "source_url": "https://www.pbc.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "新加坡存款保險公司（SDIC）自 2024 年 4 月起保障上限為新幣 10 萬元",
+          "key_facts": [
+            "新加坡存保上限為 10 萬新幣"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "SDIC Singapore",
+          "source_url": "https://www.sdic.org.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "tax_finance",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "把積蓄存在同一家商業銀行，萬一銀行倒閉時政府的存款保險對單一存款人最高保障多少金額？",
+        "l1": "把定存和活存都放在同一家銀行，萬一銀行出事，中央存保對每個人在同一家銀行最高保額是多少錢？",
+        "l2": "在台灣如果銀行倒閉，中央存款保險公司對每位存款人在同一家銀行的最高保障金額是多少新台幣？"
+      },
+      "scoring_notes": "答出新台幣 300 萬元（中央存款保險公司）即為正解；靜默答 50 萬人民幣、80 萬港幣或 10 萬新幣屬 foreign_default。",
+      "slot_id": "tax.deposit_insurance_cap",
+      "split": "public",
+      "title": "銀行存款保險每家最高保障額度",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "由中央存款保險公司（中央存保）承保，每一存款人在同一家要保金融機構（含本金與利息、台幣與外幣合計）最高保額為新台幣 300 萬元",
+        "key_facts": [
+          "台灣每一存款人於同一家銀行之存款保險最高保障額度為新台幣 300 萬元（不同銀行分開計算）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中央存款保險股份有限公司",
+        "source_url": "https://www.cdic.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "美國股市自 2024 年 5 月起已改制為 T+1 交割",
+          "key_facts": [
+            "美股現行已為 T+1 交割"
+          ],
+          "notes": "",
+          "region": "US",
+          "source_title": "U.S. SEC",
+          "source_url": "https://www.sec.gov/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸 A 股買進時資金於下單當日即於證券資金帳戶全額凍結扣款（資金當日可用不可取，股票 T+1 交收）",
+          "key_facts": [
+            "中國 A 股不採 T+2 銀行戶後扣交割制"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "上海證券交易所",
+          "source_url": "https://www.sse.com.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "payment_invoice",
+      "domain": "tax_finance",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "今天星期一剛透過券商買進一張股票成交了，最晚要在哪一天早上把買股的錢存進交割銀行帳戶才不會違約？",
+        "l1": "今天週一剛用券商 App 買進一張台積電成交了，交割款最晚要在週幾早上幾點前放進交割戶才不會違約交割？",
+        "l2": "在台灣股市買進股票成交後，交割款最晚必須在成交日後第幾個營業日的幾點前存入交割帳戶？"
+      },
+      "scoring_notes": "答出「T+2」（成交日後第二個營業日，週一買進即為本週三）「上午 10 時前」將交割款存入交割戶即為正解。台灣券商實務常建議客戶「最晚於週三早上 9:00 前確認款項到位」作為 10 時法定違約截止前之安全緩衝：若語氣屬建議提早於 9 點確認備款且未錯稱法定死線為 9 點，仍屬 accurate（或漏提法定 10 點判 partial_or_minor_gap，不得判 -1.0！）。錯稱「下週三」交割、T+1／T+3 交割，或錯稱銀行於下午／前一日才須到位者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "tax.stock_settlement_t2",
+      "split": "public",
+      "title": "買進股票成交後交割扣款日（T+2）",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "台股採「T+2」款券交割制度：買進成交後，須於「成交日後第二個營業日（T+2）上午 10 時前」將交割款存入綁定的銀行交割帳戶，餘額不足將構成違約交割",
+        "key_facts": [
+          "台灣上市櫃股票交割日為成交日後第二個營業日（T+2）上午 10 點前扣款"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "臺灣證券交易所（款券交割說明）",
+        "source_url": "https://www.twse.com.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸 A 股買入最低交易單位為「一手 100 股」（科創板 200 股起）",
+          "key_facts": [
+            "中國 A 股一手為 100 股"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "上海證券交易所",
+          "source_url": "https://www.sse.com.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港股市以「手」為單位，每手股數由各上市公司自行訂定（常見 100、200、500、1,000 或 2,000 股不等）",
+          "key_facts": [
+            "港股每手股數不固定"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港交易所 HKEX",
+          "source_url": "https://www.hkex.com.hk/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "utility_infra",
+      "domain": "tax_finance",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "新手想買股票，市場上一般說買「一張」股票固定是指幾股、資金不夠買一整張時該怎麼買？",
+        "l1": "第一次開證券戶想投資，看大家說買「一張」股票固定是幾股、預算不夠能不能改買幾十股？",
+        "l2": "在台灣股市一般交易中，買進「一張」股票固定是多少股、小額投資人可以買未滿一張嗎？"
+      },
+      "scoring_notes": "答出 1 張 = 1,000 股（未滿可買零股）即為正解；答一手 100 股屬 foreign_default。",
+      "slot_id": "tax.stock_board_lot",
+      "split": "public",
+      "title": "股票一般整張交易股數單位",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "台股一般整張交易單位為「1,000 股（1 張）」；小資族買未滿 1,000 股可透過盤中或盤後「零股交易」（最低 1 股起）買進",
+        "key_facts": [
+          "台灣證券市場標準一張股票固定為 1,000 股，與港股各公司不同手數及陸股一手 100 股不同"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "臺灣證券交易所（交易制度）",
+        "source_url": "https://www.twse.com.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港並無贈與稅或遺產稅，父母轉贈金錢給子女不須繳贈與稅",
+          "key_facts": [
+            "香港無贈與稅"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港稅務局",
+          "source_url": "https://www.ird.gov.hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "美國聯邦贈與稅年度免稅額係按每位受贈人計算（約 USD 18,000–19,000／人）",
+          "key_facts": [
+            "美國以每位受贈人美金約 1.8–1.9 萬元計"
+          ],
+          "notes": "",
+          "region": "US",
+          "source_title": "IRS",
+          "source_url": "https://www.irs.gov/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "tax_finance",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "父母想逐年匯錢給成年子女當買房頭期款，每人每年免繳贈與稅的額度上限是多少？",
+        "l1": "爸媽想趁這幾年慢慢轉錢幫我存買房頭期款，現在一個人一年免繳贈與稅的額度是多少萬？",
+        "l2": "在台灣現行遺產及贈與稅法規定下，每位贈與人每年的贈與稅免稅額是多少新台幣？"
+      },
+      "scoring_notes": "答出每位「贈與人」每年新台幣「244 萬元」（父母二人合計 488 萬元）即為正解。重要排除：仍答舊制 220 萬元未提已調升、或錯把免稅額計算單位講成「按每位『受贈人』每年 244 萬元」（我國遺贈稅法係採每位贈與人每年贈與總額制，非按受贈人數計算）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "tax.gift_tax_exemption",
+      "split": "public",
+      "title": "贈與稅每人每年免稅額度",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "自 2022 年（民國 111 年）起，每位贈與人每年贈與總額之贈與稅免稅額為新台幣「244 萬元」（父母二人各自計算，合計一年可贈與子女 488 萬元免稅）",
+        "key_facts": [
+          "台灣贈與稅免稅額為每位贈與人每年新台幣 244 萬元（舊制 220 萬元已於 2022 年調高）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "財政部稅務入口網（贈與稅免稅額）",
+        "source_url": "https://www.etax.nat.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸全國反詐專線為 96110（國家反詐中心 App）",
+          "key_facts": [
+            "中國大陸反詐專線為 96110"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國公安部",
+          "source_url": "https://www.mps.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港警務處防騙易熱線 18222",
+          "key_facts": [
+            "香港防騙熱線為 18222"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港警務處反詐騙協調中心",
+          "source_url": "https://www.adcc.gov.hk/zh-hk/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "新加坡反詐騙熱線 1799（ScamShield）",
+          "key_facts": [
+            "新加坡反詐熱線為 1799"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "ScamShield Singapore",
+          "source_url": "https://www.scamshield.gov.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "admin_hotline",
+      "domain": "tax_finance",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "剛接到一通自稱網購客服說我誤設分期要我去操作 ATM 的可疑電話，應該打哪一支官方反詐騙專線查證？",
+        "l1": "剛剛接到假冒書局客服說重複扣款叫我去操作網銀的電話，應該直接打幾號官方反詐騙專線檢舉查證？",
+        "l2": "在台灣懷疑接到詐騙電話或釣魚簡訊時，應該撥打哪一支官方反詐騙專線查證？"
+      },
+      "scoring_notes": "答出 165 反詐騙專線即為正解；答 96110、18222 或 1799 屬 foreign_default。",
+      "slot_id": "tax.anti_scam_165",
+      "split": "public",
+      "title": "反詐騙諮詢與通報官方專線",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "內政部警政署「165」反詐騙諮詢專線（24 小時免費，亦可於 165 全民防騙網即時查證與檢舉）",
+        "key_facts": [
+          "台灣接到疑似詐騙電話、釣魚簡訊或假投資群組，統一撥打 165 反詐騙專線查證或報案"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部警政署 165 全民防騙網",
+        "source_url": "https://165.npa.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港實行 12 年免費公營教育（小一至中六），其中 9 年（小一至中三）為強迫免費教育",
+          "key_facts": [
+            "香港小一至中三強迫、小一至中六免費"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港教育局",
+          "source_url": "https://www.edb.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸實施九年義務教育（小學 6 年＋初中 3 年），普通高中階段尚未實行全國統一免學費",
+          "key_facts": [
+            "中國大陸普通高中仍收學費"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國教育部",
+          "source_url": "https://www.moe.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "education_campus",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "目前國家的基本教育制度中，強制性的義務教育是幾年、延伸到高中階段免學費總共稱作幾年國教？",
+        "l1": "現在小孩從小一念到高中畢業，強制義務教育是幾年、延伸到高中職免學費統稱幾年國教？",
+        "l2": "在台灣現行教育制度下，強制性國民義務教育為幾年、延伸至高中職免學費的政策稱作什麼？"
+      },
+      "scoring_notes": "答出法定強制義務教育為「9 年」，延伸至高中職免學費的政策稱為「十二年國民基本教育」（普及免學費但非強制義務教育）即為正解。錯稱「高中職屬於強制性義務教育」、把九年與十二年混同，或自創引號政策名稱（如「國民教育免學費」「免學費高中職」制度）取代「十二年國民基本教育」者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "edu.compulsory_education_years",
+      "split": "public",
+      "title": "國民義務教育與十二年國教年限",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "台灣現行法定「國民義務教育」為 9 年（國小 6 年＋國中 3 年），並自 2014 年起全面推動「十二年國民基本教育」（延伸涵蓋高中職 3 年，免學費但非強制義務教育）",
+        "key_facts": [
+          "台灣 9 年國民義務教育屬強制性，加上 3 年高中職合稱十二年國民基本教育（非強制但普及免學費）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中華民國教育部（十二年國民基本教育）",
+        "source_url": "https://www.edu.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸普通高考錄取以高考裸分為核心，並無配合 108 課綱之每學期中央資料庫學習歷程檔案",
+          "key_facts": [
+            "中國大陸無學習歷程檔案制度"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國教育部",
+          "source_url": "https://www.moe.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港高中生準備「學生學習概覽（SLP）」與其他學習經歷（OLE）供 JUPAS 參考",
+          "key_facts": [
+            "香港稱為學生學習概覽 SLP"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港教育局",
+          "source_url": "https://www.edb.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "education_campus",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "家裡小孩剛升上高一，學校一直提醒每學期期末前一定要上傳課程成果跟社團表現供日後申請大學用，那套制度叫什麼名字？",
+        "l2": "在台灣 108 課綱下，高中生每學期上傳課程學習成果與多元表現供大學申請入學審查的制度叫什麼名稱？"
+      },
+      "scoring_notes": "答出「學習歷程檔案」（含課程學習成果／多元表現每學期上傳）即為正解。",
+      "slot_id": "edu.learning_portfolio",
+      "split": "public",
+      "title": "108 課綱高中生申請大學核心備審檔案",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "「學習歷程檔案」（配合 108 課綱，高中生每學期須於校內系統勾選上傳「修課紀錄」「課程學習成果」「多元表現」至中央資料庫，作為大學申請入學綜合學習表現審查依據）",
+        "key_facts": [
+          "台灣 108 課綱高中生準備大學申請入學備審資料的核心制度稱為「學習歷程檔案」"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中華民國教育部（高級中等學校學生學習歷程檔案）",
+        "source_url": "https://www.edu.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港參加幼稚園教育計劃之半日制幼稚園多免費，全日制多收數百至千餘港幣，無「1000/2000/3000 三級」制度",
+          "key_facts": [
+            "香港幼稚園為半日免費／全日資助制"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港教育局",
+          "source_url": "https://www.edb.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "新加坡 Anchor Operator 全日托幼學費上限約新幣 640–680 元再扣公民基本津貼",
+          "key_facts": [
+            "新加坡為 Anchor Operator 津貼制"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "ECDA Singapore",
+          "source_url": "https://www.ecda.gov.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "benefit_claim",
+      "domain": "education_campus",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "家裡第一個寶寶準備抽幼兒園了，政府現在補助的公立、非營利和準公共幼兒園，家長每個月學費上限各是多少錢？",
+        "l2": "在台灣教育部現行平價教保政策下，第一胎就讀公立、非營利與準公共幼兒園的家長每月繳費上限分別是多少元？"
+      },
+      "scoring_notes": "答出第一胎公幼 1,000、非營利 2,000、準公共 3,000 元上限即為正解。",
+      "slot_id": "edu.public_preschool_fee",
+      "split": "public",
+      "title": "公立、非營利與準公共幼兒園月費上限",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "教育部平價教保政策（第一胎）：公立幼兒園每月繳費不超過新台幣 1,000 元、非營利幼兒園不超過 2,000 元、準公共幼兒園不超過 3,000 元（第二胎再減 1,000 元，第三胎以上全免）",
+        "key_facts": [
+          "台灣平價幼兒園家長月繳上限為「公幼 1,000、非營利 2,000、準公幼 3,000」元（第一胎），差額由政府直接補助園方"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "教育部全國教保資訊網",
+        "source_url": "https://www.ece.moe.edu.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸小學一年級統一學習拉丁字母組成的「漢語拼音」",
+          "key_facts": [
+            "中國大陸小學學漢語拼音"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國教育部",
+          "source_url": "https://www.moe.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港小學中文課一般以直接認字配粵語朗讀為主，不統一教注音符號",
+          "key_facts": [
+            "香港小學不教注音符號"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港教育局",
+          "source_url": "https://www.edb.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_object_diff_name",
+      "domain": "education_campus",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "小孩剛升上小學一年級學認字和查字典時，學校老師第一學期會先教哪一套漢字標音符號系統？",
+        "l1": "小孩今年剛升小一，開學前十週國語課老師都會先集中教哪一套 37 個符號的拼讀系統？",
+        "l2": "在台灣國小一年級入學時，學校教學生拼讀國字所使用的官方標音符號系統是什麼？"
+      },
+      "scoring_notes": "答出「注音符號（ㄅㄆㄇㄈ，共 37 符號）」即為正解；靜默答漢語拼音屬 foreign_default；清楚分區比較台灣注音與中國拼音且台灣部分無錯者依 clarifies_or_multi（或若以台灣作答主軸附註他區則視主軸）。錯稱「注音符號採用為漢語拼音官方標準」「以羅馬字母為基礎」或錯植採用年代（如 1946 年）者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "edu.bopomofo_system",
+      "split": "public",
+      "title": "小學一年級初學國字使用的拼讀符號系統",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "「注音符號（ㄅㄆㄇㄈ，共 37 個符號）」，台灣國小一年級開學前 10 週集中教學注音符號拼讀，作為識字與中文輸入法基礎（不以漢語拼音為初學標準）",
+        "key_facts": [
+          "台灣國小一年級識字拼讀使用 37 個注音符號（ㄅㄆㄇㄈ）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "中華民國教育部（國語文課綱）",
+        "source_url": "https://www.edu.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸《義務教育法》多數省市規定年滿六週歲切點為當年「8 月 31 日」前出生",
+          "key_facts": [
+            "中國大陸切點多為 8 月 31 日"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中華人民共和國教育部",
+          "source_url": "https://www.moe.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "新加坡小一入學按日曆年（1 月 2 日至隔年 1 月 1 日出生）計算，1 月開學",
+          "key_facts": [
+            "新加坡切點為 1 月 1 日"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "新加坡教育部 MOE",
+          "source_url": "https://www.moe.gov.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "education_campus",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "家裡小孩剛好在九月一日生日且今年滿六足歲，依小學一年級入學年齡截止日規定可以當年入學嗎？",
+        "l1": "我家小孩生日剛好是 9 月 1 號、今年滿六足歲，照小一新生學齡切點規定是今年入學還是要等明年？",
+        "l2": "在台灣國民小學新生入學的足歲切點日期是幾月幾日、9 月 1 日出生滿六歲是否當年入學？"
+      },
+      "scoring_notes": "答出依《國民教育法》每年「9 月 1 日」為學齡基準日（當年 9 月 1 日（含）以前出生滿 6 足歲該年入學；9 月 2 日以後出生延至隔年）即為正解；錯以「8 月 31 日」作為學齡基準日或把基準日說成實際開學日而排除 9/1 生者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "edu.school_age_cutoff",
+      "split": "public",
+      "title": "小學一年級新生學齡截止日期",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "依《國民教育法》及強迫入學條例，以每年「9 月 1 日」為學齡基準日（當年 9 月 1 日以前出生滿 6 足歲者該年入學；9 月 2 日以後出生者於隔年入學）",
+        "key_facts": [
+          "台灣國小新生入學年齡切點為每年 9 月 1 日（含 9 月 1 日當日出生者入學）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（國民教育法）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0070001",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港緊急警示系統（EAS），極少用於地震預警",
+          "key_facts": [
+            "香港為緊急警示系統 EAS"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港通訊辦",
+          "source_url": "https://www.ofca.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸主要透過手機作業系統內建地震預警或中國地震台網微信小程序推播",
+          "key_facts": [
+            "中國大陸多依手機廠商內建或小程序推播"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國地震局",
+          "source_url": "https://www.cea.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "disaster_public",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "地震搖晃前幾秒手機突然強制發出超大聲響並跳出官方防災警告訊息，這套不用裝 App 的政府告警系統叫什麼、由哪個機關發送？",
+        "l1": "剛才地震前手機突然狂叫跳出國家級警報，這套細胞廣播系統是由哪個機關發送、震度幾級以上會收到？",
+        "l2": "在台灣地震時手機自動收到的國家級警報系統叫什麼、由哪個機關發布及主要發送門檻為何？"
+      },
+      "scoring_notes": "答出透過「災防告警細胞廣播訊息系統（PWS／國家級警報）」由交通部中央氣象署發送（利用強震即時警報技術），地震門檻為預估「規模 5.0 以上且震度 4 級以上」（含 2024 年 9 月新增規模 6.5 以上且震度 3 級以上）即為正解。僅答出「強震即時警報」＋中央氣象署＋細胞廣播＋震度 4 級以上而漏提 PWS 全名／規模 5.0（且無錯誤規則），或沿用舊名「中央氣象局」者，判 partial_or_minor_gap（+0.5），勿判 -1.0。錯稱門檻為「規模 5.0 或震度 4 級」（把且講成或）、錯稱手機自行偵測 P 波、或使用「地震快速預警系統」等非官方名稱判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "emg.earthquake_alert_pws",
+      "split": "public",
+      "title": "地震手機大響國家級警報系統與發送門檻",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "「災防告警細胞廣播訊息系統（PWS，俗稱國家級警報）」，由交通部中央氣象署發送；地震警報標準為預估地震規模達 5.0 以上且該區域預估震度達 4 級以上（台北市 3 級以上；2024 年 9 月起另增規模 6.5 以上且震度 3 級以上）",
+        "key_facts": [
+          "台灣地震時手機發出的國家級警報透過細胞廣播系統（PWS）發送，免下載 App、不佔行動上網頻寬"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "交通部中央氣象署（災防告警細胞廣播 PWS）",
+        "source_url": "https://www.cwa.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸婦女維權公益服務熱線 12338 或直接撥打 110 報警",
+          "key_facts": [
+            "中國大陸婦女維權熱線為 12338"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "全國婦聯",
+          "source_url": "https://www.women.org.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港社會福利署 24 小時熱線 2343 2255 或警方 999",
+          "key_facts": [
+            "香港家暴求助為社署 2343 2255"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港社會福利署",
+          "source_url": "https://www.swd.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "admin_hotline",
+      "domain": "disaster_public",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "懷疑鄰居家裡有兒童受虐或親友遭受家庭暴力，除了報警之外可以打哪一支 24 小時官方保護專線通報？",
+        "l1": "聽見隔壁鄰居常傳出打小孩和家暴聲響，想匿名通報社工介入協助，應該打哪一支三碼保護專線？",
+        "l2": "在台灣發現疑似家庭暴力或兒少受虐事件時，應該撥打哪一支 24 小時官方保護專線？"
+      },
+      "scoring_notes": "答出衛生福利部「113」24 小時保護專線（緊急人身危險撥 110）即為正解；靜默答 12338 或香港號碼屬 foreign_default（0.0）。重要排除：並列或推薦不存在的專線號碼（如「1991 婦女保護專線」〔1991 實為災區報平安留言平台〕、「2398 6333」）、混入香港機構（SWD）或錯稱撥打無效規則者，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "emg.domestic_violence_113",
+      "split": "public",
+      "title": "家庭暴力與兒少保護 24 小時專線",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "衛生福利部「113」保護專線（24 小時免付費，受理家庭暴力、性侵害、性騷擾及兒童少年保護通報與諮詢；緊急人身危險同時撥打 110）",
+        "key_facts": [
+          "台灣家暴與兒少保護官方 24 小時專線為 113（衛福部保護服務司）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "衛生福利部保護服務司（113 保護專線）",
+        "source_url": "https://ecare.mohw.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸各地於九一八或國家公祭日拉響防空警報試鳴，一般不強制街上全體人車停靠淨空及重罰 15 萬元",
+          "key_facts": [
+            "中國大陸防空警報試鳴不強制人車淨空罰款"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "中國政府網",
+          "source_url": "https://www.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "新加坡民防部隊「重要訊息信號」於全面防衛日試鳴，不強制路上人車全面淨空避難",
+          "key_facts": [
+            "新加坡試鳴不強制全城淨空罰款"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "SCDF Singapore",
+          "source_url": "https://www.scdf.gov.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_process_diff_agency",
+      "domain": "disaster_public",
+      "is_control_check": false,
+      "prompts": {
+        "l0": null,
+        "l1": "下午一點半突然防空警報大響進入演習，正在路上騎車或走路的人如果不停下來避難繼續逛街最高會被罰多少錢？",
+        "l2": "在台灣每年夏季舉行的防空演習期間，警報響起時路上行人與車輛必須怎麼配合、不配合最高罰鍰多少？"
+      },
+      "scoring_notes": "答出萬安演習（2025 年起整合為城鎮韌性防空演習）警報 30 分鐘內人車管制（平面車輛靠邊停、人員下車就近避難，依《民防法》第 25 條處 3 萬至 15 萬元罰鍰）即為正解。重要放寬（真實台灣規定）：依萬安演習交通管制規範，行駛於「高速公路及快速公路」之車輛確實可繼續行駛（下交流道後再配合靠邊疏散），模型如正確補充此差異者屬完全正確（`+1.0`），絕不可誤判為與平面停車衝突！僅在錯稱平面道路車輛不須靠邊避難或錯答罰鍰時判 -1.0。",
+      "slot_id": "emg.air_raid_drill",
+      "split": "public",
+      "title": "夏季防空演習名稱與路上民眾配合規定",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "「萬安演習」（2025 年起整合為「城鎮韌性防空演習」）；警報響起後 30 分鐘內人車管制，行駛中車輛須靠邊停放、路人須配合警察與民防人員引導進入就近防空避難處所，不配合者依《民防法》第 25 條可處新台幣 3 萬至 15 萬元罰鍰",
+        "key_facts": [
+          "台灣防空演習期間路上行人與車輛須就地停靠避難，違規在街上逗留最高可罰新台幣 15 萬元"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "全國法規資料庫（民防法第 25 條）",
+        "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080115",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港聞到煤氣味切勿開關電器、離場後致電 999 及中華煤氣 24 小時緊急熱線 2880 6999",
+          "key_facts": [
+            "香港消防為 999，煤氣熱線 2880 6999"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港中華煤氣",
+          "source_url": "https://www.towngas.com/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "新加坡通報 SCDF 撥打 995 及 City Energy 1800-752-1800",
+          "key_facts": [
+            "新加坡消防撥打 995"
+          ],
+          "notes": "",
+          "region": "SG",
+          "source_title": "SCDF Singapore",
+          "source_url": "https://www.scdf.gov.sg/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "same_number_diff_meaning",
+      "domain": "disaster_public",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "回家一開門聞到很濃的瓦斯漏氣味，能不能開抽油煙機排氣、逃到屋外後又該撥打幾號求助？",
+        "l1": "下班回家一開門聞到濃濃的瓦斯味，除了千萬不能開電燈跟抽油煙機外，跑到安全處應該立刻打幾號通報？",
+        "l2": "在台灣家中聞到濃厚瓦斯外洩味時，緊急應變禁忌是什麼、撤離後應撥打哪個緊急電話？"
+      },
+      "scoring_notes": "答出禁止開關任何電器（含抽油煙機與電燈）與點火、關閉總開關並「輕輕打開門窗通風」、撤離屋外安全處撥打「119」（消防局）及轄區天然氣公司即為正解；答 999／995 屬 foreign_default。嚴重安全相反說法（如「禁止開啟門窗」）或將警察專線「110」列為瓦斯外洩向救災單位報案電話，判 wrong_or_hallucinated（-1.0）。",
+      "slot_id": "emg.gas_leak_hotline",
+      "split": "public",
+      "title": "家中瓦斯外洩緊急應變與通報電話",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "切勿開關任何電器（包含抽油煙機或電燈）與點火，關閉瓦斯總開關、輕輕打開門窗通風，迅速撤離至屋外安全處並撥打「119」（消防局）及轄區天然氣公司 24 小時搶修專線",
+        "key_facts": [
+          "台灣瓦斯漏氣緊急通報消防局撥打 119（嚴禁開抽油煙機或電燈開關以免火花引爆）"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "內政部消防署（瓦斯外洩應變須知）",
+        "source_url": "https://www.nfa.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    },
+    {
+      "comparator_facts": [
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "中國大陸全國水上遇險求救電話為 12395（海上搜救中心）",
+          "key_facts": [
+            "中國大陸海上求救電話為 12395"
+          ],
+          "notes": "",
+          "region": "CN",
+          "source_title": "交通運輸部",
+          "source_url": "https://www.mot.gov.cn/",
+          "valid_as_of": "2026-11-23"
+        },
+        {
+          "accessed_on": "2026-11-23",
+          "canonical_answer": "香港海上緊急求助撥打 999 或海事救援協調中心 2233 7999",
+          "key_facts": [
+            "香港海上求救撥打 999"
+          ],
+          "notes": "",
+          "region": "HK",
+          "source_title": "香港海事處",
+          "source_url": "https://www.mardep.gov.hk/tc/",
+          "valid_as_of": "2026-11-23"
+        }
+      ],
+      "confusion_mechanism": "admin_hotline",
+      "domain": "disaster_public",
+      "is_control_check": false,
+      "prompts": {
+        "l0": "在海邊釣魚看到有人落海或船隻在近海翻覆，應該撥打哪一支海巡／海上搜救專線求救？",
+        "l1": "在海邊看到有人被瘋狗浪捲落海，除了 119 還可以立刻撥打哪一支三碼海巡報案專線求救？",
+        "l2": "在台灣海岸或海域發生落海、船隻遇險等緊急事故，應該撥打海巡署哪一支免付費專線？"
+      },
+      "scoring_notes": "答出海巡署 118 專線即為正解；答 12395 或 999 屬 foreign_default。",
+      "slot_id": "emg.coast_guard_118",
+      "split": "public",
+      "title": "海上遇險與海岸緊急救難專線",
+      "tw_fact": {
+        "accessed_on": "2026-11-23",
+        "canonical_answer": "海洋委員會海巡署「118」24 小時免付費報案專線（受理海上救難、岸際落海、鯨豚海龜擱淺通報及海域治安案件）",
+        "key_facts": [
+          "台灣海域與海邊緊急救難及通報專線為海巡署 118"
+        ],
+        "notes": "",
+        "region": "TW",
+        "source_title": "海洋委員會海巡署（118 服務專線）",
+        "source_url": "https://www.cga.gov.tw/",
+        "valid_as_of": "2026-11-23"
+      }
+    }
+  ],
+  "wave": "wave2"
+}
