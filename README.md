@@ -32,6 +32,8 @@ context-tw-eval run \
   --output-dir ./out/my-model
 ```
 
+The default `direct` mode allows 2,048 output tokens. For reasoning models, use `--answer-mode max` (8,192 tokens, also the default for `cot`). Use `--max-tokens` to override the budget. Start a fresh output directory when changing settings. For offline `score`, pass the original mode and budget (including `--max-tokens 1024` for older default direct runs).
+
 Outputs written to `--output-dir`:
 - `raw_predictions.jsonl` (target responses, separate from judging)
 - `verdicts.jsonl` (per-judge structured verdicts and exhausted errors)
