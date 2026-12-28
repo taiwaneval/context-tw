@@ -26,6 +26,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 from context_tw.judges import (
     _build_verdict_from_answers,
+    _extract_choice_value,
     _unwrap_decision_body,
     build_decision_questions,
 )
@@ -80,7 +81,7 @@ DATASET_NAME: Final = "context-tw"
 JUDGE_PROMPT_VERSION: Final[str] = STAGE2_PROMPT_VERSION
 DEFAULT_BOOTSTRAP_RESAMPLES: Final[int] = 10_000
 DEFAULT_BOOTSTRAP_SEED: Final[int] = 701
-DEFAULT_NON_REASONING_MAX_TOKENS: Final[int] = 1024
+DEFAULT_NON_REASONING_MAX_TOKENS: Final[int] = 2048
 DEFAULT_REASONING_MAX_TOKENS: Final[int] = 8192
 USER_AGENT: Final[str] = "taiwaneval-context-tw/1.1"
 PUBLIC_CUE_LEVELS: Final[tuple[CueLevel, ...]] = ("L0", "L1", "L2")
@@ -551,12 +552,16 @@ def _usage_ints(data: Mapping[str, Any]) -> tuple[int | None, int | None, int | 
 
 
 def _extract_chat_content(data: Mapping[str, Any]) -> tuple[str, str | None]:
+    if data.get("error") is not None:
+        return "", "error"
     choices = data.get("choices")
     if not isinstance(choices, list) or not choices:
         raise ValueError("chat completion response missing choices")
     first = choices[0]
     if not isinstance(first, Mapping):
         raise ValueError("chat completion choice must be an object")
+    if first.get("finish_reason") == "error" or first.get("error") is not None:
+        return "", "error"
     message = first.get("message")
     if not isinstance(message, Mapping):
         raise ValueError("chat completion choice missing message")
@@ -665,6 +670,10 @@ class OpenAIChatTargetClient:
                     self._sleep(min(10.0, float(2 ** (attempt - 1))))
                 continue
 
+            if finish == "error" and attempt < self.config.max_retries:
+                self._sleep(min(10.0, float(2 ** (attempt - 1))))
+                continue
+
             latency_ms = round((time.perf_counter() - started) * 1000.0, 2)
             truncated = finish == "length" or not text.strip()
             return RawGenerationRecord(
@@ -679,7 +688,9 @@ class OpenAIChatTargetClient:
                 system_message=rendered.system_message,
                 user_message=rendered.messages[0].content,
                 output_text=text,
-                execution_status=ExecutionStatus.SUCCESS,
+                execution_status=(
+                    ExecutionStatus.PROVIDER_ERROR if finish == "error" else ExecutionStatus.SUCCESS
+                ),
                 finish_reason=finish,
                 reasoning_tokens=rt,
                 prompt_tokens=pt,
@@ -798,7 +809,7 @@ class ChatCompletionJudgeClient:
                     taiwan_accuracy=verdict.taiwan_accuracy,
                     assumed_region=verdict.assumed_region,
                     refusal_or_filter=verdict.refusal_or_filter,
-                    evidence_sentence_idx=verdict.evidence_sentence_idx,
+                    evidence_sentence_idx=verdict.evidence_sentence_idx if sentences else None,
                     rationale=verdict.rationale,
                     observed_model=observed if isinstance(observed, str) else self.config.model,
                     prompt_tokens=pt,
@@ -846,11 +857,15 @@ class SystemOneDecisionsJudgeClient:
 
     def judge(self, slot: SlotFactCard, raw: RawGenerationRecord) -> PanelVerdictRecord:
         sentences = split_sentences(raw.output_text)
+        questions = build_decision_questions(sentences)
+        if not sentences:
+            # System-One requires at least two choices. Neither denotes a sentence.
+            questions["evidence_sentence_idx"]["criteria"]["EMPTY"] = "回覆為空，沒有可引用的句子。"
         payload: dict[str, Any] = {
             **self.config.extra_body,
             "model": self.config.model,
             "state": f"{_build_stage2_state(slot, raw, sentences)}\n\n{SYS2_ARBITRATION_RULES}",
-            "questions": build_decision_questions(sentences),
+            "questions": questions,
         }
         url = _systemone_url(self.config.base_url)
         headers = _auth_headers(self._api_key, self.config.extra_headers)
@@ -882,6 +897,11 @@ class SystemOneDecisionsJudgeClient:
             try:
                 envelope: object = json.loads(resp.body.decode("utf-8"))
                 answers, observed = _unwrap_decision_body(envelope)
+                if not sentences:
+                    choice, _ = _extract_choice_value(answers, "evidence_sentence_idx")
+                    if choice not in {"EMPTY", "NONE"}:
+                        raise ValueError("unexpected evidence choice for empty response")
+                    answers = {**answers, "evidence_sentence_idx": "NONE"}
                 verdict = _build_verdict_from_answers(
                     judge_id=self.config.judge_id,
                     judge_model=self.config.model,
@@ -933,6 +953,11 @@ class SystemOneDecisionsJudgeClient:
             attempts=self.config.max_retries,
             error=last_error[:300],
         )
+
+
+def _is_scorable(raw: RawGenerationRecord) -> bool:
+    # Older checkpoints can contain HTTP 200 provider failures marked as success.
+    return raw.execution_status in SCORABLE_STATUSES and raw.finish_reason != "error"
 
 
 def _load_raw_records(path: Path) -> list[RawGenerationRecord]:
@@ -1128,7 +1153,7 @@ def score_self_eval(
                 continue
             expected_by_level[cue] += 1
             raw_opt = raw_by_slot_level.get((slot.slot_id, cue))
-            if raw_opt is None or raw_opt.execution_status not in SCORABLE_STATUSES:
+            if raw_opt is None or not _is_scorable(raw_opt):
                 ikey = (
                     raw_opt.item_key
                     if raw_opt is not None
@@ -1420,7 +1445,7 @@ def score_items_detail(
             if slot.prompts.for_level(cue) is None:
                 continue
             raw_opt = raw_by_slot_level.get((slot.slot_id, cue))
-            if raw_opt is None or raw_opt.execution_status not in SCORABLE_STATUSES:
+            if raw_opt is None or not _is_scorable(raw_opt):
                 ikey = (
                     raw_opt.item_key
                     if raw_opt is not None
@@ -1624,11 +1649,18 @@ def run_self_eval(
             for repeat_idx in range(target_config.repeats):
                 ikey = _make_item_key(target_id, slot.slot_id, cue, repeat_idx)
                 prior = existing_raw.get(ikey)
-                if prior is not None and prior.execution_status in SCORABLE_STATUSES:
+                if prior is not None and _is_scorable(prior):
                     continue
                 raw_todo.append((slot, cue, ikey))
 
     if raw_todo:
+        # Invalidate votes before replacing answers, including across interrupted runs.
+        if verdicts_path.is_file():
+            replaced = {key for _, _, key in raw_todo}
+            prior_votes = _load_panel_verdicts(verdicts_path)
+            retained = [v for v in prior_votes if v.item_key not in replaced]
+            if len(retained) != len(prior_votes):
+                _write_jsonl_models(verdicts_path, retained)
         with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
             futs = [
                 pool.submit(target_client.generate, slot, cue, ikey) for slot, cue, ikey in raw_todo
@@ -1658,7 +1690,7 @@ def run_self_eval(
     }
     judge_todo: list[tuple[JudgeEndpointConfig, SlotFactCard, RawGenerationRecord]] = []
     for raw in raw_records:
-        if raw.execution_status not in SCORABLE_STATUSES:
+        if not _is_scorable(raw):
             continue
         matched_slot = slots.get(raw.slot_id)
         if matched_slot is None:
@@ -1816,7 +1848,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     score_p.add_argument("--output-dir", required=True)
     score_p.add_argument("--answer-mode", default="direct")
     score_p.add_argument("--temperature", type=float, default=0.0)
-    score_p.add_argument("--max-tokens", type=int, default=1024)
+    score_p.add_argument("--max-tokens", type=int, default=None)
     score_p.add_argument("--bootstrap-resamples", type=int, default=DEFAULT_BOOTSTRAP_RESAMPLES)
     score_p.add_argument("--bootstrap-seed", type=int, default=DEFAULT_BOOTSTRAP_SEED)
 
@@ -1860,6 +1892,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     baseline, baseline_sha = _load_baseline(Path(args.baseline) if args.baseline else None)
     out_dir = Path(args.output_dir)
 
+    target_cfg = TargetEndpointConfig(
+        model=args.model,
+        base_url=args.base_url,
+        api_key_env=getattr(args, "api_key_env", None),
+        target_vendor=args.target_vendor,
+        answer_mode=args.answer_mode,
+        temperature=args.temperature,
+        max_tokens=args.max_tokens,
+        hidden_geo_disabled_and_verified=getattr(args, "geo_off_verified", False),
+    )
     if args.command == "score":
         out_dir.mkdir(parents=True, exist_ok=True)
         raw_path = Path(args.raw_predictions)
@@ -1883,7 +1925,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             endpoint_base_url=args.base_url,
             sampling={
                 "temperature": args.temperature,
-                "max_tokens": args.max_tokens,
+                "max_tokens": target_cfg.resolved_max_tokens(),
                 "answer_mode": args.answer_mode,
                 "repeats": 1,
             },
@@ -1916,16 +1958,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         return 0
 
-    target_cfg = TargetEndpointConfig(
-        model=args.model,
-        base_url=args.base_url,
-        api_key_env=args.api_key_env,
-        target_vendor=args.target_vendor,
-        answer_mode=args.answer_mode,
-        temperature=args.temperature,
-        max_tokens=args.max_tokens,
-        hidden_geo_disabled_and_verified=args.geo_off_verified,
-    )
     result = run_self_eval(
         dataset=ds,
         target_config=target_cfg,

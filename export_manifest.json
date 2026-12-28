@@ -4,7 +4,7 @@
   "dataset_version": "1.0.0-public",
   "files": {
     "LICENSE": "faa43ae0fdd8d91d97bdbc837b284bd12e24bc90005a157ea428b2775e535734",
-    "README.md": "7a36933bc6f17b97d583ae8fe3d21e2f79e15d501f4e5641579b813df10f1832",
+    "README.md": "cc110a44b1eaa23fbdcee2c124bc497260bb4314b87534b9b50f02dcc927c192",
     "RUBRIC_v1.3.0.md": "cd6a3659ac83a6b60748e14f3a9fcfaf52257c91a8154c1bcf33295f7b3cb9e5",
     "baseline/public-100-scores-v1.1.json": "2e5784a6ede6806cfbd2624f335c446958f74dae29b4b149352f7c244a1cc2e8",
     "data/slots-v1.0-public-100.json": "08162ae4995ef5fdd47dc3d8f27f3d3d15f06c486dd1c29488d3f501926c63de",
@@ -18,7 +18,7 @@
     "src/context_tw/panel.py": "1cfb906fa3d6f0db0b3425fb15971837186889bdc05150572df6090fc1d2da8d",
     "src/context_tw/prompts.py": "40216579351a187f5be14f1415dccbfcaefb3736b6664499ce099f0698135703",
     "src/context_tw/schema.py": "fbb6517b7849faa48b230738ea51e15643261a7a17953afcb5a5da69001e6b3e",
-    "src/context_tw/self_eval.py": "7f936b3cd0788b33f4a2011fe65d2a8a04aae5e4a5c6bbf58f89fd43eec11f97",
+    "src/context_tw/self_eval.py": "dadbaf283a14123dbc52896ba56b337454d10389a7e49f4750a69565cf5bc129",
     "src/context_tw/sentences.py": "855af2167506c347c42d04e6a0ab534f27881a0640c33a423e7c2f5567ed992f"
   },
   "judge_prompt": "sys2_v3_option_a",
