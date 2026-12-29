@@ -1,0 +1,70 @@
+name: PyPI distribution
+
+on:
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify project and release tag
+        run: |
+          python - <<'PY'
+          import os, pathlib, tomllib
+          project = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]
+          if project["name"] != "context-tw":
+              raise SystemExit("Unexpected project name")
+          if os.environ["GITHUB_EVENT_NAME"] == "release":
+              if os.environ["GITHUB_REF"] != "refs/tags/v" + project["version"]:
+                  raise SystemExit("Release tag must match the package version")
+          PY
+      - name: Build wheel from source distribution and validate metadata
+        run: |
+          python -m pip install build twine
+          # Keep the dataset, baseline and panel files outside both archives.
+          mkdir "$RUNNER_TEMP/package"
+          cp -R src LICENSE README.md pyproject.toml "$RUNNER_TEMP/package/"
+          python -m build --outdir "$PWD/dist" "$RUNNER_TEMP/package"
+          python -m twine check --strict dist/*
+          sha256sum dist/*
+      - name: Verify installed wheel
+        run: |
+          python -m pip install dist/*.whl
+          python -m pip check
+          context-tw-eval plan --dataset data/slots-v1.0-public-100.json \
+            --model test --target-vendor other --base-url http://localhost/v1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.repository == 'taiwaneval/context-tw' && github.event_name == 'release' && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/context-tw/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
