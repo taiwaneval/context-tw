@@ -1,15 +1,50 @@
 # Context-TW 1.1 Public Self-Evaluation Kit
 
-Standalone pure-Python runner for evaluating your own model on the **100 public Context-TW slots** (`L0=85`, `L1=100`, `L2=100`, **285 items total**) using the Context-TW 1.1 three-judge panel, **Rubric v1.3.0** (`sys2_v3_option_a`), and domain-stratified bootstrap 95% confidence intervals.
+[![PyPI](https://img.shields.io/pypi/v/context-tw)](https://pypi.org/project/context-tw/)
+[![Python versions](https://img.shields.io/badge/python-3.11%2B-blue)](https://pypi.org/project/context-tw/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/taiwaneval/context-tw/blob/main/LICENSE)
 
-No private holdout slots, no monorepo dependencies, and no raw baseline model responses are included.
+Evaluate how well a model's answers reflect Taiwan's local context. The
+standalone Python runner lets you preview the evaluation, run a three-judge
+panel and rescore saved answers.
+
+For automatic dataset downloads or a single command that also runs LaborCalc-TW
+and AdminCalc-TW, use [TaiwanEval CLI](https://github.com/taiwaneval/taiwaneval-cli).
+Context-TW still requires a judge panel for scoring.
 
 ## Quick Start
 
-Requires Python 3.11+ and `pydantic>=2,<3`.
+### 1. Install the runner from PyPI
 
-```bash
-pip install -e .
+Use Python 3.11 or newer in a fresh virtual environment.
+
+```sh
+python -m pip install 'context-tw==1.1.0'
+context-tw-eval --help
+```
+
+### 2. Get the matching public files
+
+The Python package contains the runner. Download and extract the
+[v1.1.0 source ZIP](https://github.com/taiwaneval/context-tw/archive/refs/tags/v1.1.0.zip)
+and open the extracted directory in your terminal, or use Git instead.
+
+```sh
+git clone --depth 1 --branch v1.1.0 https://github.com/taiwaneval/context-tw.git
+cd context-tw
+```
+
+Run the remaining commands from this directory. It contains the public
+questions in `data/`, reference scores in `baseline/` and judge configuration
+templates in `examples/`. The `v1.0` in the dataset filename identifies the
+question set used by the Context-TW 1.1 scoring protocol.
+
+### 3. Preview the evaluation offline
+
+The plan command reads the public dataset locally. It makes no model calls
+and requires no API keys.
+
+```sh
 context-tw-eval plan \
   --dataset data/slots-v1.0-public-100.json \
   --model your-model-id \
@@ -17,7 +52,21 @@ context-tw-eval plan \
   --base-url https://your-openai-compatible-endpoint/v1
 ```
 
-Copy `examples/judges.example.json`, configure the judge endpoints and environment variable names (never commit literal API keys), then run:
+### 4. Configure the judges and run
+
+```sh
+cp examples/judges.example.json judges.json
+```
+
+Edit the judge endpoints and environment variable names in `judges.json`.
+Set the credentials in your environment, including `TARGET_API_KEY` for the
+target. Keep credentials, local configuration and run outputs out of Git.
+
+Replace the model ID, base URL and vendor below. Use `other` only for an
+unlisted vendor. Verify that hidden geolocation is disabled before passing
+`--geo-off-verified`. This step sends prompts to the target and answers to
+the judges. Check data permissions and [costs](#call-counts--reference-cost)
+before running.
 
 ```bash
 context-tw-eval run \
@@ -40,6 +89,14 @@ Outputs written to `--output-dir`:
 - `items_scored.jsonl` (complete 3-vote outcomes and explicit `incomplete` items)
 - `result.json` (v1 contract: `score`, `ci_95`, `denominator`, `incomplete_count`, `judge_panel_status`, `baseline_ref`, agreement kappa, paired diffs)
 - `report.md` (readable summary with caveats)
+
+## Public evaluation scope
+
+The [public dataset](https://github.com/taiwaneval/context-tw/tree/v1.1.0/data)
+covers 100 slots and 285 items (85 L0, 100 L1 and 100 L2). The official
+panel uses [Rubric v1.3.0](https://github.com/taiwaneval/context-tw/blob/v1.1.0/RUBRIC_v1.3.0.md)
+and judge prompt `sys2_v3_option_a`. The public files exclude private
+holdout slots and raw baseline responses.
 
 ## Endpoint Protocols (No OpenRouter Lock-In)
 
@@ -68,3 +125,8 @@ Any item with failed target generation or fewer than 3 valid judge verdicts afte
 - **95% CI:** domain-stratified percentile bootstrap over slots (`10,000` resamples, seed `701`). Covers **question sampling only**, not judge error.
 - **Judge error reference (separate from CI):** 235 labelled items gave weighted panel accuracy `0.944` vs best single judge `0.915` (95% CI of diff: `[-0.3, +9.0]` pts). Two human audits gave opposite signals: `+1.7` pts on the 30-item agreement sample (used during panel selection) versus `-53.3` pts on the 30-item blind disagreement sample (4 of 5 stricter flips checked had real errors). A non-independent 24-item spot check of newly wrong items found 10 real errors, 8 strictness calls, and 6 judge errors. Judge repeatability has not been measured.
 - **Public-100 baseline only:** `baseline/public-100-scores-v1.1.json` contains item-level scores (`behavior_class`, `score`, `assumed_region`, `refusal_or_filter`) for the 12 released models across the 100 public slots (3,420 items), with **no raw model answers**. Totals of 4,020 items reported in the methodology study also include the 50 private holdout slots (600 items).
+
+## Development
+
+To work on the runner locally, run `python -m pip install -e .` from a
+source checkout in a separate virtual environment.
