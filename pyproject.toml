@@ -1,6 +1,6 @@
 [project]
 name = "context-tw"
-version = "1.1.0"
+version = "1.1.1"
 description = "Standalone public self-evaluation runner for Context-TW 1.1."
 readme = "README.md"
 requires-python = ">=3.11"
