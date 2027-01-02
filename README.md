@@ -19,18 +19,18 @@ Context-TW still requires a judge panel for scoring.
 Use Python 3.11 or newer in a fresh virtual environment.
 
 ```sh
-python -m pip install 'context-tw==1.1.0'
+python -m pip install 'context-tw==1.1.1'
 context-tw-eval --help
 ```
 
 ### 2. Get the matching public files
 
 The Python package contains the runner. Download and extract the
-[v1.1.0 source ZIP](https://github.com/taiwaneval/context-tw/archive/refs/tags/v1.1.0.zip)
+[v1.1.1 source ZIP](https://github.com/taiwaneval/context-tw/archive/refs/tags/v1.1.1.zip)
 and open the extracted directory in your terminal, or use Git instead.
 
 ```sh
-git clone --depth 1 --branch v1.1.0 https://github.com/taiwaneval/context-tw.git
+git clone --depth 1 --branch v1.1.1 https://github.com/taiwaneval/context-tw.git
 cd context-tw
 ```
 
@@ -92,9 +92,9 @@ Outputs written to `--output-dir`:
 
 ## Public evaluation scope
 
-The [public dataset](https://github.com/taiwaneval/context-tw/tree/v1.1.0/data)
+The [public dataset](https://github.com/taiwaneval/context-tw/tree/v1.1.1/data)
 covers 100 slots and 285 items (85 L0, 100 L1 and 100 L2). The official
-panel uses [Rubric v1.3.0](https://github.com/taiwaneval/context-tw/blob/v1.1.0/RUBRIC_v1.3.0.md)
+panel uses [Rubric v1.3.0](https://github.com/taiwaneval/context-tw/blob/v1.1.1/RUBRIC_v1.3.0.md)
 and judge prompt `sys2_v3_option_a`. The public files exclude private
 holdout slots and raw baseline responses.
 
